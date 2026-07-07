@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hierarchical Policy Classifier — Ovunc Ozgun Eker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] },
+      options: { skipHtmlTags: ['script','noscript','style','textarea','pre'] }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">Bio</a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="projects.html" class="active">Projects</a></li>
+        <li><a href="index.html#experience">Experience</a></li>
+        <li><a href="index.html#education">Education</a></li>
+        <li><a href="index.html#skills">Skills</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+      <div class="nav-right">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="nav-menu-btn" id="menuBtn" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ARTICLE HERO -->
+  <header class="article-hero">
+    <div class="container">
+      <a href="projects.html" class="back-link">← Projects</a>
+      <div class="article-tags">
+        <span class="tag">NLP</span>
+        <span class="tag">Multi-task Learning</span>
+        <span class="tag">LLMs</span>
+        <span class="tag">2026</span>
+      </div>
+      <h1 class="article-title">Hierarchical Policy Tag and Sentiment Classifier with LLM-Assisted Fallback</h1>
+      <p class="article-byline">Övünç Özgün Eker</p>
+      <div class="article-stats">
+        <div class="stat-item">
+          <span class="stat-num">972</span>
+          <span class="stat-label">policy tags</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num">&gt;80%</span>
+          <span class="stat-label">top-1 tag accuracy</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num">95%</span>
+          <span class="stat-label">stance accuracy</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num">3</span>
+          <span class="stat-label">label levels</span>
+        </div>
+      </div>
+      <div class="article-hero-links">
+        <a href="https://www.overleaf.com/read/yvpmgbfxkstn#6f0a57" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Full Writeup ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ARTICLE BODY -->
+  <div class="article-layout">
+    <div class="container">
+      <div class="article-grid">
+
+        <!-- TOC -->
+        <aside class="article-toc" id="toc">
+          <p class="toc-heading">Contents</p>
+          <nav>
+            <ol class="toc-list">
+              <li><a href="#overview">Overview</a></li>
+              <li><a href="#nontechnical">Non-Technical Summary</a></li>
+              <li><a href="#data">Data Pipeline</a></li>
+              <li><a href="#technical">Technical Architecture</a>
+                <ol>
+                  <li><a href="#loss-cls">Hierarchical Cross-Entropy</a></li>
+                  <li><a href="#loss-contrast">Contrastive Loss</a></li>
+                  <li><a href="#loss-hier">Hierarchy-Distance Loss</a></li>
+                </ol>
+              </li>
+              <li><a href="#comparison">Earlier Models</a>
+                <ol>
+                  <li><a href="#indep">Independent-Hierarchical</a></li>
+                  <li><a href="#flat">Flat Classifier</a></li>
+                </ol>
+              </li>
+              <li><a href="#stance">Stance Classification</a></li>
+              <li><a href="#fallback">LLM-Assisted Fallback</a></li>
+              <li><a href="#why">Why It Works</a></li>
+              <li><a href="#improvements">Potential Improvements</a></li>
+            </ol>
+          </nav>
+        </aside>
+
+        <!-- ARTICLE CONTENT -->
+        <article class="article-content">
+
+          <section id="overview">
+            <h2>Overview</h2>
+            <p>
+              We implemented a multi-task neural classifier that assigns a civic-government message to
+              three nested label levels simultaneously: a <em>super-category</em> (32 classes), a
+              <em>category</em> (193 classes), and a <em>policy tag</em> (972 classes). In addition,
+              a separate <em>sentiment</em> head classifies each message as Pro (+1), Neutral (0),
+              or Con (−1).
+            </p>
+            <p>
+              Raw text is first converted to a dense 768-dimensional embedding using
+              <code>intfloat/e5-base-v2</code> (a sentence-transformer). We were first using Amazon
+              Titan v2's 1024-dimensional embedding but our analysis showed that results comparing
+              these two embeddings were the same, so we decided to go with the local embedding that
+              costs no money. The classifier then operates entirely in embedding space; no
+              language-model fine-tuning is performed.
+            </p>
+          </section>
+
+          <section id="nontechnical">
+            <h2>Non-Technical Model Architecture Summary</h2>
+            <p>
+              No model can understand the meaning of a sentence when you input the message as raw text.
+              That's why before feeding the model with any input, we converted the messages into
+              768-dimensional vectors.
+            </p>
+            <p>
+              The model first compresses these vectors and refines the information they contain:
+              $756 \rightarrow 512 \rightarrow 256$.
+              In this stage the model learns a cleaner and more compact representation of the input —
+              think of it as the model answering "what are the important patterns in this vector?"
+            </p>
+            <p>
+              The model then creates a smaller representation called an embedding:
+              $256 \rightarrow 128$.
+              This embedding acts like a semantic summary of the input. Inputs that are similar should
+              end up close together in this embedding space, and inputs that are different should end
+              up far away.
+            </p>
+            <p>Using the embeddings, the model predicts each level of the hierarchy in sequence:</p>
+            <ul class="article-list">
+              <li>Super-category probabilities over 32 classes: $128 \to 32$</li>
+              <li>Category, conditioned on the above: $128 + 32 \to 193$</li>
+              <li>Policy tag, conditioned on both: $128 + 193 \to 972$</li>
+            </ul>
+          </section>
+
+          <section id="data">
+            <h2>Data Pipeline</h2>
+            <p>
+              Below is an example of what our dataset looks like — civic messages labelled with
+              nested taxonomy levels and sentiment.
+            </p>
+
+            <div class="article-table-wrap">
+              <table class="article-table">
+                <thead>
+                  <tr>
+                    <th>Super-Category</th>
+                    <th>Category</th>
+                    <th>Policy Tag</th>
+                    <th>Sentiment</th>
+                    <th>Message</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Agriculture &amp; Food Systems</td>
+                    <td>Farm Programs</td>
+                    <td>Crop Insurance (Farm Program)</td>
+                    <td>Pro</td>
+                    <td><em>Lost half our soybean yield to hail last August. Without that payout we would not have made it to spring planting.</em></td>
+                  </tr>
+                  <tr>
+                    <td>Appropriations</td>
+                    <td>Commerce, Justice, Science Appropriations</td>
+                    <td>FBI Funding Lines</td>
+                    <td>Con</td>
+                    <td><em>The FBI has faced serious credibility questions in recent years and I do not think those questions have been adequately answered. I want accountability before I can support budget increases.</em></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p>
+              Because of privacy issues, we couldn't access any original messages. That's why we
+              generated our own. To increase diversity we used three different methods: Claude, GPT-4,
+              and Amazon's API. Claude and GPT-4 (especially Claude) generated the hardest and most
+              vague messages, whereas Amazon's API messages were more templated. To increase linguistic
+              diversity and reduce repetitive phrasing, several prompt attributes were randomized:
+              writing style (formal vs. casual) and message length (1–5 sentences).
+            </p>
+            <p>
+              An 85%/15% stratified split is used throughout, with stratification on the policy tag
+              label and sentiment to ensure rare classes appear in both splits.
+            </p>
+          </section>
+
+          <section id="technical">
+            <h2>Technical Details about the Architecture</h2>
+            <p>The total loss combines three components:</p>
+            \[
+              \mathcal{L} = \mathcal{L}_\mathrm{cls} + 0.3\,\mathcal{L}_\mathrm{contrast} + 0.2\,\mathcal{L}_\mathrm{hier}
+            \]
+
+            <h3 id="loss-cls">Hierarchical Cross-Entropy Loss $\mathcal{L}_\mathrm{cls}$</h3>
+            \[
+              \mathcal{L}_\mathrm{cls} = 0.5\,L_\mathrm{SC} + 0.7\,L_C + 1.0\,L_{PT} + 0.5\,P_C + 0.7\,P_\mathrm{SC}
+            \]
+            <p>
+              where $L_\mathrm{SC}$, $L_C$, $L_{PT}$ are standard cross-entropy terms at each level.
+              The weights increase with specificity because more specific tags matter more. The penalty
+              terms enforce hierarchical consistency:
+            </p>
+            \[
+              P_C = \mathbb{E}\!\left[\mathrm{ReLU}(p_{PT} - p_C)\right], \quad
+              P_{SC} = \mathbb{E}\!\left[\mathrm{ReLU}(p_{PT} - p_{SC})\right]
+            \]
+            <p>
+              Here $p_{PT}, p_C, p_{SC}$ denote the confidence of the policy tag, category, and
+              super-category predictions. The ReLU penalty fires only when the policy tag is
+              <em>more</em> confident than the category or super-category — the idea being that a
+              prediction should always be more confident in broader-level classes.
+            </p>
+
+            <h3 id="loss-contrast">Supervised Contrastive Loss $\mathcal{L}_\mathrm{contrast}$</h3>
+            <p>
+              Given normalized embeddings $\tilde{e}_i = e_i / \|e_i\|_2$, the loss pulls same-label
+              pairs closer in embedding space:
+            </p>
+            \[
+              \mathcal{L}_\mathrm{contrast} = -\frac{1}{N}\sum_{i=1}^{N}
+              \frac{\sum_{j \neq i} \mathbf{1}[y_i = y_j]\, \log \dfrac{\exp(\tilde{e}_i^\top \tilde{e}_j / \tau)}{\sum_{k \neq i} \exp(\tilde{e}_i^\top \tilde{e}_k / \tau)}}
+              {\sum_{j \neq i} \mathbf{1}[y_i = y_j]}
+            \]
+            <p>
+              with temperature $\tau = 0.5$, applied using policy tag-level labels. The intuition:
+              pull same-tag embeddings together and push different-tag embeddings apart.
+            </p>
+
+            <h3 id="loss-hier">Hierarchy-Distance Loss $\mathcal{L}_\mathrm{hier}$</h3>
+            <p>
+              We also penalize the <em>level</em> of misclassification. A precomputed distance matrix
+              $D \in \mathbb{R}^{972 \times 972}$ encodes taxonomic distances: $D_{ij} = 0$ if
+              $i = j$, $1$ if same category, $2$ if same super-category, and $3$ otherwise:
+            </p>
+            \[
+              \mathcal{L}_\mathrm{hier} = \mathbb{E}_i\!\left[\sum_{j=1}^{972} p_{PT}^{(j)}\, D_{y_i, j}\right]
+            \]
+            <p>
+              This acts as a soft nearest-neighbour constraint: even when the top-1 prediction is
+              wrong, the model is encouraged to be wrong in a "nearby" region of the taxonomy. For
+              example, predicting the right category but the wrong policy tag is penalized less than
+              predicting the wrong category entirely.
+            </p>
+          </section>
+
+          <section id="comparison">
+            <h2>Comparison with Earlier Models</h2>
+            <p>
+              Before settling on the current model, we worked on two earlier approaches:
+              the Independent-Hierarchical Classifier and the Flat Classifier.
+            </p>
+
+            <h3 id="indep">Independent-Hierarchical Classifier</h3>
+            <p>
+              This approach predicted the three levels of tags consecutively, not simultaneously.
+              When the model read a message it first predicted the super-category, then assigned
+              the message only to the categories under that predicted super-category, and so on
+              down the hierarchy. The core problem was error propagation: three independent
+              classifiers meant early mistakes cascaded.
+            </p>
+            <p>
+              By itself, the super-category classifier achieved 85% accuracy and the category
+              classifier 71%. But when combined, category accuracy dropped to 55%. We tried
+              various backtracking methods but none resolved the compounding error. We left this
+              approach before even training the policy tag level.
+            </p>
+
+            <h3 id="flat">Flat Classifier</h3>
+            <p>
+              Since each policy tag belongs to exactly one category and each category belongs to
+              exactly one super-category, a single classifier for all 972 policy tags seemed
+              sufficient. It achieved around 80% accuracy on its own — but the problem was
+              instability. Putting all information into 972 output classes made the model
+              extremely sensitive to small input changes.
+            </p>
+            <p>For instance, the following two messages differ only in a period at the end:</p>
+            <blockquote class="article-quote">
+              "The ferry has been late almost every morning. Commuters miss their connections.
+              Announcements are unclear or nonexistent. This service needs better management."
+              <footer>→ Infrastructure &amp; Transportation / Railroads / <strong>Freight Rail Operations</strong></footer>
+            </blockquote>
+            <blockquote class="article-quote">
+              "The ferry has been late almost every morning. Commuters miss their connections.
+              Announcements are unclear or nonexistent. This service needs better management"
+              <footer>→ Appropriations / Transportation &amp; Housing Appropriations / <strong>FAA Operations</strong></footer>
+            </blockquote>
+            <p>
+              The two predictions are completely unrelated — the flat model had no structural bias
+              toward nearby taxonomy regions when uncertain.
+            </p>
+          </section>
+
+          <section id="stance">
+            <h2>Stance Classification</h2>
+            <p>
+              A separate <code>PolicyTagStanceClassifier</code> predicts Pro/Neutral/Con from the
+              same e5 embedding. The architecture is a three-block MLP with Layer Normalisation,
+              GELU activations, and a residual skip-connection from input to the third hidden layer:
+            </p>
+            \[
+              \hat{y}_\mathrm{stance} = W_\mathrm{out}\!\left(h_3 + W_\mathrm{res}\,x\right)
+            \]
+            <p>
+              where $h_3$ is the output of the third hidden layer and $W_\mathrm{res} \in \mathbb{R}^{128 \times 768}$.
+            </p>
+            <p>
+              We trained four variants of the stance classifier: one taking only the message as input,
+              and three that additionally receive super-category, category, or policy tag predictions
+              from the hierarchical classifier. All four gave very similar results, so we kept the
+              simplest one (message only).
+            </p>
+          </section>
+
+          <section id="fallback">
+            <h2>LLM-Assisted Fallback</h2>
+            <p>
+              Top-5 accuracy at each level is substantially higher than top-1. We designed a fallback
+              that takes advantage of this: at inference, when the model's policy tag top-1 confidence
+              falls below a threshold (default 60%), the top-5 candidates at each level are handed to
+              Amazon Nova (Bedrock) via structured prompts. The LLM is constrained to select from the
+              provided candidates, and its string output is mapped back to a numeric label. If the API
+              returns a string not found in the taxonomy, the model's top-1 prediction is used as a
+              safety fallback.
+            </p>
+            <p>
+              This creates a human-in-the-loop-style hybrid: the neural network handles easy cases
+              quickly, and the LLM resolves genuinely ambiguous ones.
+            </p>
+            <p>
+              A similar fallback applies to the stance classifier. If the top-1 stance confidence falls
+              below 75%, we ask Amazon Nova whether the message is Pro/Con/Neutral, providing the
+              super-category, category, and policy tag predicted by the hierarchical classifier.
+            </p>
+          </section>
+
+          <section id="why">
+            <h2>Why the Design Works Well</h2>
+
+            <h3>Cascade conditioning enforces hierarchy architecturally</h3>
+            <p>
+              Rather than relying solely on a loss penalty, the policy tag head literally cannot
+              produce a prediction without having seen what the super-category and category heads
+              think. This hard wiring is stronger than soft regularization alone.
+            </p>
+
+            <h3>Contrastive loss improves embedding geometry</h3>
+            <p>
+              By pulling same-class embeddings together in the 128-dimensional space, the model learns
+              a representation where nearby points in $\mathbb{R}^{128}$ share a taxonomy label. This
+              benefits the cascade: super-category probabilities passed to the category head are more
+              reliable because the embeddings themselves are already clustered by meaning.
+            </p>
+
+            <h3>Hierarchy-distance loss is a graceful degradation objective</h3>
+            <p>
+              At 972 policy tag classes, exact accuracy may be optimistic. The $D$-weighted penalty
+              ensures that wrong predictions stay within the correct branch of the taxonomy. This is
+              practically important: a prediction of "Pothole Complaint" instead of "Road Damage
+              Report" is far less harmful than "Arts Funding" instead of "Road Damage Report."
+            </p>
+
+            <h3>LLM fallback covers the long tail</h3>
+            <p>
+              With 972 child classes and imbalanced training data, the neural model will always have
+              low-confidence regions. Routing those to an LLM that reasons over natural-language tag
+              names exploits semantic knowledge unavailable to the classifier, at low marginal cost.
+            </p>
+          </section>
+
+          <section id="improvements">
+            <h2>Potential Improvements</h2>
+            <ul class="article-list">
+              <li>
+                <strong>Detailed ablation study.</strong> The current models have many hyperparameters —
+                loss and penalty weights, dropout rates, etc. These can be studied more systematically
+                to find the values that maximize accuracy.
+              </li>
+              <li>
+                <strong>Calibrate the LLM-fallback threshold.</strong> Currently the confidence
+                thresholds are fixed globally. Per-class calibrated thresholds would reduce unnecessary
+                API calls on classes the model already handles well.
+              </li>
+              <li>
+                <strong>Fine-tune the embedding model end-to-end.</strong> The e5-base-v2 embeddings
+                are currently frozen. Joint fine-tuning (possibly with LoRA) would allow the
+                representation to specialize to the civic taxonomy, likely yielding meaningful gains on
+                rare child classes.
+              </li>
+              <li>
+                <strong>Hierarchical label smoothing.</strong> Standard label smoothing distributes
+                probability uniformly to all classes. A hierarchy-aware variant would redistribute
+                probability to sibling and cousin classes, aligning the regularization prior with the
+                distance loss $\mathcal{L}_\mathrm{hier}$.
+              </li>
+            </ul>
+          </section>
+
+        </article>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>Ovunc Ozgun Eker &middot; 2026 &middot; Built with HTML &amp; CSS</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    // Highlight active TOC item on scroll
+    const tocLinks = document.querySelectorAll('.toc-list a');
+    const articleSections = document.querySelectorAll('.article-content section[id], .article-content h3[id]');
+
+    const tocObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          tocLinks.forEach(l => l.classList.remove('toc-active'));
+          const active = document.querySelector(`.toc-list a[href="#${entry.target.id}"]`);
+          if (active) active.classList.add('toc-active');
+        }
+      });
+    }, { rootMargin: '-60px 0px -70% 0px' });
+
+    articleSections.forEach(s => tocObserver.observe(s));
+  </script>
+</body>
+</html>

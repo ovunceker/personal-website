@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Turkey 2024 Election Dashboard — Ovunc Ozgun Eker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">Bio</a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="projects.html" class="active">Projects</a></li>
+        <li><a href="index.html#experience">Experience</a></li>
+        <li><a href="index.html#education">Education</a></li>
+        <li><a href="index.html#skills">Skills</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+      <div class="nav-right">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="nav-menu-btn" id="menuBtn" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ARTICLE HERO -->
+  <header class="article-hero">
+    <div class="container">
+      <a href="projects.html" class="back-link">← Projects</a>
+      <div class="article-tags">
+        <span class="tag">Data Viz</span>
+        <span class="tag">R / Shiny</span>
+        <span class="tag">Plotly</span>
+        <span class="tag">2025</span>
+      </div>
+      <h1 class="article-title">Turkey 2024 Election Dashboard</h1>
+      <p class="article-byline">Övünç Özgün Eker</p>
+      <div class="article-stats">
+        <div class="stat-item">
+          <span class="stat-num">81</span>
+          <span class="stat-label">provinces</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num">2</span>
+          <span class="stat-label">data sources</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num">7</span>
+          <span class="stat-label">parties mapped</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num">Plotly</span>
+          <span class="stat-label">choropleth</span>
+        </div>
+      </div>
+      <div class="article-hero-links">
+        <a href="https://ovunceker.shinyapps.io/Election-Results/" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Live App ↗</a>
+        <a href="https://github.com/ovunceker/2024-Election-Results-App/tree/main" class="btn btn-outline" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ARTICLE BODY -->
+  <div class="article-layout">
+    <div class="container">
+      <div class="article-grid">
+
+        <!-- TOC -->
+        <aside class="article-toc" id="toc">
+          <p class="toc-heading">Contents</p>
+          <nav>
+            <ol class="toc-list">
+              <li><a href="#overview">Overview</a></li>
+              <li><a href="#data">Data Collection</a>
+                <ol>
+                  <li><a href="#sources">Two Sources</a></li>
+                  <li><a href="#cleaning">Cleaning &amp; Reconciliation</a></li>
+                </ol>
+              </li>
+              <li><a href="#map">Choropleth Map</a>
+                <ol>
+                  <li><a href="#geojson">GeoJSON &amp; Joining</a></li>
+                  <li><a href="#hover">Hover &amp; Click</a></li>
+                </ol>
+              </li>
+              <li><a href="#party-detail">Province Detail Table</a></li>
+              <li><a href="#parties">Party Color Scheme</a></li>
+            </ol>
+          </nav>
+        </aside>
+
+        <!-- ARTICLE CONTENT -->
+        <article class="article-content">
+
+          <section id="overview">
+            <h2>Overview</h2>
+            <p>
+              This Shiny app visualizes Turkey's March 31, 2024 local election results at two levels
+              of detail. The landing view is an interactive Plotly choropleth map of all 81 provinces,
+              colored by the winning party. Hovering over any province shows the winning party and
+              vote percentage. Clicking drills down to a full candidate table — party name, candidate
+              name, raw vote count, and percentage for every party that stood in that province.
+            </p>
+          </section>
+
+          <section id="data">
+            <h2>Data Collection</h2>
+
+            <h3 id="sources">Two Sources</h3>
+            <p>
+              Two separate Excel files were collected manually from Turkish news outlets:
+            </p>
+            <div class="article-table-wrap">
+              <table class="article-table">
+                <thead>
+                  <tr><th>File</th><th>Source</th><th>Contents</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>oylar.xlsx</code></td>
+                    <td>Sözcü News</td>
+                    <td>One row per province: winning party + vote percentage</td>
+                  </tr>
+                  <tr>
+                    <td><code>province_votes.xlsx</code></td>
+                    <td>Hürriyet News</td>
+                    <td>One sheet per province: all parties, candidates, vote counts, percentages</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3 id="cleaning">Cleaning &amp; Reconciliation</h3>
+            <p>
+              The two files and the GeoJSON used different province name encodings — Turkish
+              special characters (ş, ğ, ı, ç, ö, ü), capitalization conventions, and abbreviated
+              names. Reconciliation required several passes:
+            </p>
+            <ul class="article-list">
+              <li>
+                <strong>ASCII transliteration.</strong> Both the GeoJSON names and the Excel names
+                were lowercased and passed through <code>stringi::stri_trans_general("Latin-ASCII")</code>
+                to strip diacritics, making comparisons encoding-agnostic.
+              </li>
+              <li>
+                <strong>Manual fixes.</strong> Three province names still diverged after transliteration
+                and required hard-coded corrections: <code>kinkkale → kirikkale</code>,
+                <code>zinguldak → zonguldak</code>, and <code>k. maras → kahramanmaras</code>.
+              </li>
+              <li>
+                <strong>Vote count repair.</strong> Hürriyet's Excel stored some vote totals as
+                decimal fractions (Excel floating-point artifact). A fractional-part check detected
+                these and multiplied them by 1,000 to recover the true integer counts. The three
+                largest cities — Istanbul, Ankara, and İzmir — required additional manual correction
+                to match the published totals.
+              </li>
+              <li>
+                <strong>Party name normalization.</strong> Turkish party names were standardized:
+                "AK Parti" → "AKP", "Yeniden Refah" → "YRP", "Bağımsız" → "Independent",
+                "Parti/Partisi" → "Party".
+              </li>
+            </ul>
+          </section>
+
+          <section id="map">
+            <h2>Choropleth Map</h2>
+
+            <h3 id="geojson">GeoJSON &amp; Joining</h3>
+            <p>
+              Province boundaries come from a <code>tr.json</code> GeoJSON file read with the R
+              <code>sf</code> package. After province name normalization, the geometry data frame
+              is inner-joined with <code>oylar.xlsx</code> on the cleaned province name column.
+              The joined object drives the Plotly map — each province polygon is split by the
+              winning party (<code>split = ~Party</code>) and filled using the party color palette.
+            </p>
+
+            <h3 id="hover">Hover &amp; Click</h3>
+            <p>
+              Plotly's default polygon hover shows nothing useful, so a two-layer trick is used:
+              the polygon layer has <code>hoverinfo = "skip"</code>, and an invisible centroid
+              marker layer is overlaid with province centroids computed via
+              <code>sf::st_centroid</code>. The centroid markers carry the custom hover text
+              (province, winning party, vote percentage) and are styled with the party color as
+              their tooltip background — so hovering feels seamless but the text is actually
+              attached to the centroid point.
+            </p>
+            <p>
+              The map is locked (<code>fixedrange = TRUE</code> on both axes) to prevent accidental
+              zoom, and the plot area is set to Turkey's bounding box with a 1% buffer so no
+              province is clipped at the edges.
+            </p>
+          </section>
+
+          <section id="party-detail">
+            <h2>Province Detail Table</h2>
+            <p>
+              Each sheet of <code>province_votes.xlsx</code> corresponds to one province and is
+              loaded at startup into a named list (<code>provinces</code>). When a user clicks a
+              province on the map, <code>event_data("plotly_click")</code> returns the point index,
+              which is used to look up the province name from the merged geometry data frame. The
+              corresponding data frame from <code>provinces</code> is then rendered as a striped,
+              hoverable Shiny table showing all parties, candidates, vote counts, and percentages —
+              sorted by votes descending, as published by Hürriyet.
+            </p>
+          </section>
+
+          <section id="parties">
+            <h2>Party Color Scheme</h2>
+            <p>
+              Seven parties received province-level wins in the 2024 election. Each is assigned a
+              color consistent with the party's real-world branding:
+            </p>
+            <div class="article-table-wrap">
+              <table class="article-table">
+                <thead>
+                  <tr><th>Party</th><th>Color</th><th>Notes</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>CHP</td><td style="font-family:var(--mono);">#E60000</td><td>Republican People's Party — red</td></tr>
+                  <tr><td>AKP</td><td style="font-family:var(--mono);">#FFCC00</td><td>Justice and Development Party — yellow</td></tr>
+                  <tr><td>DEM</td><td style="font-family:var(--mono);">#6AB547</td><td>Peoples' Equality and Democracy Party — green</td></tr>
+                  <tr><td>MHP</td><td style="font-family:var(--mono);">#8B0000</td><td>Nationalist Movement Party — dark red</td></tr>
+                  <tr><td>İYİ</td><td style="font-family:var(--mono);">#0099CC</td><td>Good Party — blue</td></tr>
+                  <tr><td>BBP</td><td style="font-family:var(--mono);">gray80</td><td>Great Unity Party</td></tr>
+                  <tr><td>YRP</td><td style="font-family:var(--mono);">#800080</td><td>New Welfare Party — purple</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              The hover tooltip background is also set to the winning party's color so the
+              province name, party, and vote share are always readable in context.
+            </p>
+          </section>
+
+        </article>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>Ovunc Ozgun Eker &middot; 2026 &middot; Built with HTML &amp; CSS</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    const tocLinks = document.querySelectorAll('.toc-list a');
+    const articleSections = document.querySelectorAll('.article-content section[id], .article-content h3[id]');
+    const tocObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          tocLinks.forEach(l => l.classList.remove('toc-active'));
+          const active = document.querySelector(`.toc-list a[href="#${entry.target.id}"]`);
+          if (active) active.classList.add('toc-active');
+        }
+      });
+    }, { rootMargin: '-60px 0px -70% 0px' });
+    articleSections.forEach(s => tocObserver.observe(s));
+  </script>
+</body>
+</html>

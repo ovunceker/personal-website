@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CNN Card Recognition — Ovunc Ozgun Eker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">Bio</a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="projects.html" class="active">Projects</a></li>
+        <li><a href="index.html#experience">Experience</a></li>
+        <li><a href="index.html#education">Education</a></li>
+        <li><a href="index.html#skills">Skills</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+      <div class="nav-right">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="nav-menu-btn" id="menuBtn" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ARTICLE HERO -->
+  <header class="article-hero">
+    <div class="container">
+      <a href="projects.html" class="back-link">← Projects</a>
+      <div class="article-tags">
+        <span class="tag">Computer Vision</span>
+        <span class="tag">TensorFlow</span>
+        <span class="tag">CNN</span>
+        <span class="tag">2025</span>
+      </div>
+      <h1 class="article-title">CNN Card Recognition</h1>
+      <p class="article-byline">Övünç Özgün Eker</p>
+      <div class="article-stats">
+        <div class="stat-item">
+          <span class="stat-num">52</span>
+          <span class="stat-label">classes</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num">&gt;85%</span>
+          <span class="stat-label">test accuracy</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num">8,500+</span>
+          <span class="stat-label">training images</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num">208</span>
+          <span class="stat-label">cards tested</span>
+        </div>
+      </div>
+      <div class="article-hero-links">
+        <a href="https://github.com/ovunceker/Card-Recognition" class="btn btn-primary" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ARTICLE BODY -->
+  <div class="article-layout">
+    <div class="container">
+      <div class="article-grid">
+
+        <!-- TOC -->
+        <aside class="article-toc" id="toc">
+          <p class="toc-heading">Contents</p>
+          <nav>
+            <ol class="toc-list">
+              <li><a href="#overview">Overview</a></li>
+              <li><a href="#data">Dataset</a>
+                <ol>
+                  <li><a href="#collection">Collection</a></li>
+                  <li><a href="#preprocessing">Preprocessing</a></li>
+                  <li><a href="#augmentation">Augmentation</a></li>
+                </ol>
+              </li>
+              <li><a href="#architecture">Model Architecture</a></li>
+              <li><a href="#training">Training</a></li>
+              <li><a href="#results">Results</a></li>
+            </ol>
+          </nav>
+        </aside>
+
+        <!-- ARTICLE CONTENT -->
+        <article class="article-content">
+
+          <section id="overview">
+            <h2>Overview</h2>
+            <p>
+              This was my first end-to-end machine learning project. The goal: classify all 52
+              playing cards from photos. Rather than using a pre-existing dataset, I collected and
+              organized the images myself — partly from online sources and partly from photos I
+              took — then built and trained a convolutional neural network from scratch using
+              TensorFlow/Keras.
+            </p>
+            <p>
+              The model was tested on 4 full decks of cards (208 photos taken manually) and
+              achieved over 85% accuracy. Starting from a course template that classified 10
+              handwritten digits, the code diverged substantially to handle 52 classes, RGB input,
+              data augmentation, batch normalization, and checkpointing.
+            </p>
+          </section>
+
+          <section id="data">
+            <h2>Dataset</h2>
+
+            <h3 id="collection">Collection</h3>
+            <p>
+              Images were collected from Google Images, card-game resource sites, and photos
+              taken personally. Each of the 52 cards (ace through king, four suits) has its own
+              folder, named with a consistent convention: <code>ace_spades</code>,
+              <code>2_hearts</code>, <code>queen_diamonds</code>, and so on. The raw image set
+              (before augmentation) is available via Google Drive.
+            </p>
+
+            <h3 id="preprocessing">Preprocessing</h3>
+            <p>
+              All images are resized to 128×128 pixels and converted to RGB. During the
+              data-loading step, each image is also rotated into all four 90° orientations
+              (0°, 90°, 180°, 270°) and saved as a separate training example — quadrupling the
+              dataset size and helping the model become robust to cards held at different angles.
+              Labels are string class names (e.g. <code>"king_hearts"</code>) encoded to integer
+              class IDs using <code>sklearn.preprocessing.LabelEncoder</code>.
+            </p>
+            <p>
+              After flattening and stacking, the dataset is shuffled (random seed 42) and split
+              90/10 into training and validation sets using stratified sampling to ensure each
+              of the 52 classes is proportionally represented in both splits.
+            </p>
+
+            <h3 id="augmentation">Augmentation</h3>
+            <p>
+              A <code>Keras ImageDataGenerator</code> applies additional random transforms to
+              each batch at training time:
+            </p>
+            <ul class="article-list">
+              <li>Rotation up to ±15°</li>
+              <li>Width and height shifts up to 10%</li>
+              <li>Shear range 10%</li>
+              <li>Zoom range 10%</li>
+              <li>No horizontal flip — flipping a card changes its suit symbol orientation in misleading ways</li>
+            </ul>
+            <p>
+              The validation generator has no augmentation, so validation accuracy reflects
+              performance on clean, unmodified images.
+            </p>
+          </section>
+
+          <section id="architecture">
+            <h2>Model Architecture</h2>
+            <p>
+              The model is a sequential CNN with three convolutional blocks followed by a
+              fully-connected head:
+            </p>
+            <div class="article-table-wrap">
+              <table class="article-table">
+                <thead>
+                  <tr><th>Layer</th><th>Details</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Input</td><td>128 × 128 × 3</td></tr>
+                  <tr><td>Conv2D</td><td>32 filters, 3×3, ReLU, same padding, L2(0.001)</td></tr>
+                  <tr><td>BatchNorm + MaxPool</td><td>2×2 pooling → 64×64</td></tr>
+                  <tr><td>Conv2D</td><td>64 filters, 3×3, ReLU, same padding, L2(0.001)</td></tr>
+                  <tr><td>BatchNorm + MaxPool</td><td>2×2 pooling → 32×32</td></tr>
+                  <tr><td>Conv2D</td><td>128 filters, 3×3, ReLU, same padding, L2(0.001)</td></tr>
+                  <tr><td>BatchNorm + MaxPool</td><td>2×2 pooling → 16×16</td></tr>
+                  <tr><td>Flatten</td><td>16 × 16 × 128 = 32,768</td></tr>
+                  <tr><td>Dense</td><td>256 units, ReLU, L2(0.001)</td></tr>
+                  <tr><td>Dropout</td><td>p = 0.5</td></tr>
+                  <tr><td>BatchNorm</td><td></td></tr>
+                  <tr><td>Dense (output)</td><td>52 units, softmax</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              L2 regularization (weight decay 0.001) is applied to all Conv2D and the first
+              Dense layer to reduce overfitting on the relatively small dataset. Batch
+              normalization after each pooling block stabilizes training and allows a higher
+              learning rate. The 50% dropout before the output head is the main
+              overfitting guard in the dense layers.
+            </p>
+          </section>
+
+          <section id="training">
+            <h2>Training</h2>
+            <p>
+              The model is compiled with:
+            </p>
+            <ul class="article-list">
+              <li><strong>Optimizer:</strong> Adam, learning rate 0.001</li>
+              <li><strong>Loss:</strong> sparse categorical cross-entropy (integer labels, no one-hot encoding needed)</li>
+              <li><strong>Metric:</strong> accuracy</li>
+            </ul>
+            <p>Two callbacks run during training:</p>
+            <ul class="article-list">
+              <li>
+                <strong>EarlyStopping</strong> — monitors validation loss with patience 5; restores
+                weights from the best epoch automatically if training overshoots.
+              </li>
+              <li>
+                <strong>ModelCheckpoint</strong> — saves to <code>new_best_model.h5</code> only when
+                validation accuracy improves, so the final saved model is always the best checkpoint
+                rather than the last epoch.
+              </li>
+            </ul>
+            <p>
+              Training ran for up to 100 epochs on Google Colab with GPU acceleration. The training
+              curve is included in the repository as <code>Training graph.png</code>.
+            </p>
+          </section>
+
+          <section id="results">
+            <h2>Results</h2>
+            <p>
+              The model was tested on 4 full decks of cards (208 cards total) photographed manually
+              under real-world conditions — varying lighting, angles, and backgrounds. It identified
+              over 85% of cards correctly. Accuracy data is documented in the repository.
+            </p>
+            <p>
+              The main failure modes are:
+            </p>
+            <ul class="article-list">
+              <li>
+                <strong>Similar-looking cards.</strong> Number cards in the same suit (e.g. 6♠ vs
+                8♠) can look nearly identical at 128×128, especially under uneven lighting.
+              </li>
+              <li>
+                <strong>Extreme angles.</strong> Despite the rotation augmentation, cards held at
+                an angle (not flat) still confuse the classifier.
+              </li>
+            </ul>
+            <p>
+              Two directions for future work are noted in the README: (1) moving from
+              classification to <em>detection</em> — localizing which cards are present in a scene
+              rather than classifying a single cropped card — and (2) using the classifier as a
+              component in a game-playing agent that recommends moves based on the detected hand.
+            </p>
+          </section>
+
+        </article>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>Ovunc Ozgun Eker &middot; 2026 &middot; Built with HTML &amp; CSS</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    const tocLinks = document.querySelectorAll('.toc-list a');
+    const articleSections = document.querySelectorAll('.article-content section[id], .article-content h3[id]');
+    const tocObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          tocLinks.forEach(l => l.classList.remove('toc-active'));
+          const active = document.querySelector(`.toc-list a[href="#${entry.target.id}"]`);
+          if (active) active.classList.add('toc-active');
+        }
+      });
+    }, { rootMargin: '-60px 0px -70% 0px' });
+    articleSections.forEach(s => tocObserver.observe(s));
+  </script>
+</body>
+</html>

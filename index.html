@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ovunc Ozgun Eker</title>
+  <meta name="description" content="Data science student at Johns Hopkins. Math background, ML focus." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo">Bio</a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-right">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme" title="Toggle light/dark mode">
+          <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="nav-menu-btn" id="menuBtn" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero" class="hero">
+    <div class="hero-inner">
+      <img src="profile_pic.jpeg" alt="Ovunc Ozgun Eker" class="hero-avatar" />
+      <p class="hero-greeting">Hi, I'm</p>
+      <h1 class="hero-name">Ovunc<br/>Ozgun Eker</h1>
+      <p class="hero-bio">
+        I'm a data science student at Johns Hopkins (4.0 GPA) who started out in pure math —
+        bachelors and master's at Boğaziçi and Hopkins. Somewhere along the way I got completely
+        absorbed by machine learning, especially the parts where the math actually matters.
+      </p>
+      <p class="hero-bio">
+        I work across a wide spectrum: classifiers that beat CVPR benchmarks, hierarchical multi-task 
+        models for real civic data, macOS chatbots that mimic movie characters. I'm comfortable going 
+        deep on theory and equally comfortable shipping things that work.
+      </p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn btn-primary">See my work</a>
+        <a href="#contact" class="btn btn-outline">Get in touch</a>
+      </div>
+      <div class="hero-badges">
+        <span class="badge">Johns Hopkins</span>
+        <span class="badge">4.0 GPA</span>
+      </div>
+    </div>
+    <div class="hero-scroll" aria-hidden="true">
+      <div class="scroll-line"></div>
+      <span>scroll</span>
+    </div>
+  </section>
+
+  <!-- PROJECTS TEASER -->
+  <section id="projects" class="section">
+    <div class="container">
+      <div class="teaser-wrap reveal">
+        <div class="teaser-left">
+          <h2 class="section-title"><a href="projects.html">Projects</a></h2>
+        </div>
+        <div class="teaser-index">
+          <div class="teaser-row">
+            <a href="project-hierarchical.html" class="teaser-title">Hierarchical Policy Classifier</a>
+            <div class="teaser-links">
+              <a href="https://www.overleaf.com/read/yvpmgbfxkstn#6f0a57" target="_blank" rel="noopener noreferrer" class="teaser-ext">Writeup ↗</a>
+            </div>
+          </div>
+          <div class="teaser-row">
+            <a href="project-inr.html" class="teaser-title">Beyond Weight Space: Classifying INRs Functionally</a>
+            <div class="teaser-links">
+              <a href="https://www.linkedin.com/posts/ovunceker_this-one-means-a-lot-rashed-aldulijan-ugcPost-7464314990985109504-__Xx/?utm_source=share&utm_medium=member_desktop&rcm=ACoAAFbUmN8BfZc7BW5fpE8JISeVjR8E375-qmY" target="_blank" rel="noopener noreferrer" class="teaser-ext">Paper ↗</a>
+            </div>
+          </div>
+          <div class="teaser-row">
+            <a href="project-agent.html" class="teaser-title">Character Agent Builder</a>
+            <div class="teaser-links">
+              <a href="https://drive.google.com/file/d/1AJ-3V6_g2E5bjpRTu9fgh6xdWwG6sq5m/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="teaser-ext">Demo ↗</a>
+            </div>
+          </div>
+          <div class="teaser-row">
+            <a href="project-text-prediction.html" class="teaser-title">Text Prediction</a>
+            <div class="teaser-links">
+              <a href="https://ovunceker.shinyapps.io/Text_Prediction/" target="_blank" rel="noopener noreferrer" class="teaser-ext">App ↗</a>
+              <a href="https://github.com/ovunceker/Text-Prediction/tree/main" target="_blank" rel="noopener noreferrer" class="teaser-ext">GitHub ↗</a>
+            </div>
+          </div>
+          <div class="teaser-row">
+            <a href="project-election.html" class="teaser-title">Turkey 2024 Election Dashboard</a>
+            <div class="teaser-links">
+              <a href="https://ovunceker.shinyapps.io/Election-Results/" target="_blank" rel="noopener noreferrer" class="teaser-ext">App ↗</a>
+              <a href="https://github.com/ovunceker/2024-Election-Results-App/tree/main" target="_blank" rel="noopener noreferrer" class="teaser-ext">GitHub ↗</a>
+            </div>
+          </div>
+          <div class="teaser-row">
+            <a href="project-card-recognition.html" class="teaser-title">CNN Card Recognition</a>
+            <div class="teaser-links">
+              <a href="https://github.com/ovunceker/Card-Recognition" target="_blank" rel="noopener noreferrer" class="teaser-ext">GitHub ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Experience</h2>
+      </div>
+
+      <div class="timeline">
+
+        <div class="timeline-item reveal">
+          <div class="timeline-marker">
+            <div class="timeline-dot"></div>
+            <div class="timeline-line"></div>
+          </div>
+          <div class="timeline-body">
+            <div class="timeline-header">
+              <div>
+                <h3 class="timeline-role">Teaching Assistant / Head TA</h3>
+                <p class="timeline-org">Johns Hopkins University &middot; Baltimore, MD</p>
+              </div>
+              <span class="timeline-date">May 2024 &ndash; Present</span>
+            </div>
+            <ul class="timeline-bullets">
+              <li>Taught Calculus I–III with active learning techniques</li>
+              <li>Led the TA team as Head TA: course logistics, rubrics, faculty collaboration</li>
+              <li>Ran virtual office hours and discussion sessions for diverse student groups</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="timeline-marker">
+            <div class="timeline-dot"></div>
+          </div>
+          <div class="timeline-body">
+            <div class="timeline-header">
+              <div>
+                <h3 class="timeline-role">Course Assistant</h3>
+                <p class="timeline-org">Boğaziçi University &middot; Istanbul, Turkey</p>
+              </div>
+              <span class="timeline-date">Sep 2022 &ndash; Jun 2023</span>
+            </div>
+            <ul class="timeline-bullets">
+              <li>Taught Introduction to Mathematical Structures and Linear Algebra</li>
+              <li>Led exam review sessions and small-group instruction</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Education</h2>
+      </div>
+
+      <div class="edu-grid">
+
+        <div class="edu-card reveal">
+          <div class="edu-abbr">JHU</div>
+          <div class="edu-info">
+            <div class="edu-row">
+              <h3 class="edu-degree">M.S. Data Science</h3>
+              <span class="edu-badge in-progress">In progress</span>
+            </div>
+            <p class="edu-school">Johns Hopkins University</p>
+            <p class="edu-dates">Feb 2026 &ndash; Present &middot; <strong>GPA 4.00 / 4.00</strong></p>
+            <p class="edu-courses">Deep Learning · Time Series Analysis · Applied Statistics · Data Mining · Bayesian Statistics · Convexity · Algorithms</p>
+          </div>
+        </div>
+
+        <div class="edu-card reveal">
+          <div class="edu-abbr">JHU</div>
+          <div class="edu-info">
+            <div class="edu-row">
+              <h3 class="edu-degree">M.A. Mathematics</h3>
+              <span class="edu-badge completed">Completed</span>
+            </div>
+            <p class="edu-school">Johns Hopkins University</p>
+            <p class="edu-dates">Aug 2023 &ndash; May 2025 &middot; <strong>GPA 3.97 / 4.00</strong></p>
+            <p class="edu-courses">Algebraic Geometry · Riemannian Geometry · Number Theory · Lie Groups & Lie Algebras · Riemann Surfaces · Algebraic Topology</p>
+          </div>
+        </div>
+
+        <div class="edu-card reveal">
+          <div class="edu-abbr">BU</div>
+          <div class="edu-info">
+            <div class="edu-row">
+              <h3 class="edu-degree">B.S. Mathematics</h3>
+              <span class="edu-badge honor">Valedictorian</span>
+            </div>
+            <p class="edu-school">Boğaziçi University, Istanbul</p>
+            <p class="edu-dates">Sep 2018 &ndash; Jun 2023 &middot; <strong>GPA 3.98 / 4.00</strong></p>
+            <p class="edu-courses">Certificate of High Honors &middot; Dora Aksoy Award ($1,500) &middot; TUBITAK Merit Scholarship</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Skills</h2>
+      </div>
+
+      <div class="skills-grid">
+
+        <div class="skills-group reveal">
+          <h4 class="skills-category">Languages</h4>
+          <div class="pill-row">
+            <span class="pill primary">Python</span>
+            <span class="pill primary">SQL</span>
+            <span class="pill primary">R</span>
+            <span class="pill">C</span>
+            <span class="pill">Java</span>
+          </div>
+        </div>
+
+        <div class="skills-group reveal">
+          <h4 class="skills-category">ML &amp; Deep Learning</h4>
+          <div class="pill-row">
+            <span class="pill primary">PyTorch</span>
+            <span class="pill primary">TensorFlow</span>
+            <span class="pill primary">scikit-learn</span>
+            <span class="pill">NumPy</span>
+            <span class="pill">Meta-learning</span>
+            <span class="pill">Contrastive Learning</span>
+            <span class="pill">Transformers</span>
+          </div>
+        </div>
+
+        <div class="skills-group reveal">
+          <h4 class="skills-category">Math &amp; Theory</h4>
+          <div class="pill-row">
+            <span class="pill primary">Optimization</span>
+            <span class="pill primary">Statistics</span>
+            <span class="pill">Bayesian Methods</span>
+            <span class="pill">Linear Algebra</span>
+            <span class="pill">Real Analysis</span>
+            <span class="pill">Time Series</span>
+          </div>
+        </div>
+
+        <div class="skills-group reveal">
+          <h4 class="skills-category">Tools &amp; Platforms</h4>
+          <div class="pill-row">
+            <span class="pill">Amazon Bedrock</span>
+            <span class="pill">Ollama</span>
+            <span class="pill">Shiny</span>
+            <span class="pill">SwiftUI</span>
+            <span class="pill">Git</span>
+            <span class="pill">MySQL</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section">
+    <div class="container">
+      <div class="contact-box reveal">
+        <h2 class="section-title">Get in Touch</h2>
+        <p class="contact-desc">
+          If you're working on something that involves learning theory, language models, or
+          interesting data problems, I'd love to talk.
+        </p>
+        <div class="contact-links">
+          <a href="mailto:ozguneker6776@gmail.com" class="contact-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            ozguneker6776@gmail.com
+          </a>
+          <a href="https://www.linkedin.com/in/ovunceker" class="contact-btn" target="_blank" rel="noopener noreferrer">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            LinkedIn
+          </a>
+          <a href="https://github.com/ovunceker" class="contact-btn" target="_blank" rel="noopener noreferrer">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            GitHub
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>Ovunc Ozgun Eker &middot; 2026 &middot; Built with HTML &amp; CSS</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

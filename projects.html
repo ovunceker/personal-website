@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects — Ovunc Ozgun Eker</title>
+  <meta name="description" content="Projects by Ovunc Ozgun Eker — ML, NLP, computer vision, data visualization." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">Bio</a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="projects.html" class="active">Projects</a></li>
+        <li><a href="index.html#experience">Experience</a></li>
+        <li><a href="index.html#education">Education</a></li>
+        <li><a href="index.html#skills">Skills</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+      <div class="nav-right">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme" title="Toggle light/dark mode">
+          <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="nav-menu-btn" id="menuBtn" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <header class="blog-header">
+    <div class="container">
+      <a href="index.html" class="back-link">← Back</a>
+      <h1 class="blog-title">Projects</h1>
+      <p class="blog-sub">Things I've built — ML research, apps, and data tools.</p>
+    </div>
+  </header>
+
+  <!-- PROJECT LIST -->
+  <main class="blog-main">
+    <div class="container">
+      <div class="post-list">
+
+        <!-- 1. Hierarchical Policy Classifier -->
+        <article class="post reveal">
+          <div class="post-meta">
+            <span class="post-year">2026</span>
+            <div class="post-tags">
+              <span class="tag">NLP</span>
+              <span class="tag">Multi-task</span>
+              <span class="tag">LLMs</span>
+            </div>
+          </div>
+          <div class="post-body">
+            <h2 class="post-title"><a href="project-hierarchical.html">Hierarchical Policy Classifier</a></h2>
+            <p class="post-excerpt">
+              Built a neural classifier that jointly predicts 32 super-categories, 193 categories,
+              and 972 policy tags from civic-government messages in a single forward pass. Used
+              transformer embeddings (e5-base-v2) with combined losses: hierarchical cross-entropy,
+              supervised contrastive loss, and hierarchy-distance loss.
+            </p>
+            <p class="post-excerpt">
+              Designed a hybrid pipeline where the model handles confident cases and hands off ambiguous
+              ones to an LLM via Amazon Bedrock (Nova) — a lightweight human-in-the-loop fallback.
+              Replaced Amazon Titan embeddings with a local model at zero accuracy cost, eliminating API overhead.
+            </p>
+            <div class="post-stats">
+              <div class="stat-item">
+                <span class="stat-num">972</span>
+                <span class="stat-label">policy tags</span>
+              </div>
+              <div class="stat-divider"></div>
+              <div class="stat-item">
+                <span class="stat-num">&gt;80%</span>
+                <span class="stat-label">top-1 accuracy</span>
+              </div>
+              <div class="stat-divider"></div>
+              <div class="stat-item">
+                <span class="stat-num">95%</span>
+                <span class="stat-label">stance accuracy</span>
+              </div>
+            </div>
+            <div class="post-links">
+              <a href="https://www.overleaf.com/read/yvpmgbfxkstn#6f0a57" class="post-link" target="_blank" rel="noopener noreferrer">Writeup ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. Beyond Weight Space -->
+        <article class="post reveal">
+          <div class="post-meta">
+            <span class="post-year">2026</span>
+            <div class="post-tags">
+              <span class="tag">Deep Learning</span>
+              <span class="tag">Meta-learning</span>
+              <span class="tag accent-green">Beats SOTA</span>
+            </div>
+          </div>
+          <div class="post-body">
+            <h2 class="post-title"><a href="project-inr.html">Beyond Weight Space: Classifying INRs Functionally</a></h2>
+            <p class="post-excerpt">
+              The standard approach to classifying Implicit Neural Representations — treating weight
+              vectors as feature vectors — has a core problem: two SIRENs representing the same function
+              can have very different weights. I proposed a fix: evaluate each adapted SIREN on a fixed
+              16×16 canonical grid and classify the <em>output</em>, not the weights.
+            </p>
+            <p class="post-excerpt">
+              Combined with a meta-learned shared initialization (Meta-SGD) trained end-to-end,
+              this achieves <strong>62.32% on CIFAR-10</strong> — beating the CVPR 2025 state-of-the-art
+              (59.57%) while using 3× fewer parameters (1.9M vs 6.1M). Ablations confirm the shared
+              init is the critical ingredient.
+            </p>
+            <div class="post-stats">
+              <div class="stat-item">
+                <span class="stat-num">62.32%</span>
+                <span class="stat-label">CIFAR-10 acc</span>
+              </div>
+              <div class="stat-divider"></div>
+              <div class="stat-item">
+                <span class="stat-num">+2.75pp</span>
+                <span class="stat-label">vs CVPR '25 SOTA</span>
+              </div>
+              <div class="stat-divider"></div>
+              <div class="stat-item">
+                <span class="stat-num">3×</span>
+                <span class="stat-label">fewer params</span>
+              </div>
+            </div>
+            <div class="post-links">
+              <a href="https://www.linkedin.com/posts/ovunceker_this-one-means-a-lot-rashed-aldulijan-ugcPost-7464314990985109504-__Xx/?utm_source=share&amp;utm_medium=member_desktop&amp;rcm=ACoAAFbUmN8BfZc7BW5fpE8JISeVjR8E375-qmY" class="post-link" target="_blank" rel="noopener noreferrer">Paper ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. Character Agent Builder -->
+        <article class="post reveal">
+          <div class="post-meta">
+            <span class="post-year">2026</span>
+            <div class="post-tags">
+              <span class="tag">LLMs</span>
+              <span class="tag">Swift</span>
+              <span class="tag">macOS</span>
+            </div>
+          </div>
+          <div class="post-body">
+            <h2 class="post-title"><a href="project-agent.html">Character Agent Builder</a></h2>
+            <p class="post-excerpt">
+              A macOS desktop app that scrapes screenplay dialogue from imsdb.com (fuzzy title matching),
+              extracts character lines, and generates a floating chatbot window powered by a local LLM
+              (Ollama/qwen3:8b). Comes with custom color themes and animated GIF avatars via Giphy.
+            </p>
+            <p class="post-excerpt">
+              Built twice — first in Python/Tkinter, then ported to native Swift/SwiftUI with
+              <code>async/await</code>. Includes an LLM tool-use pipeline with a safe calculator evaluator,
+              anti-prompt-injection defenses (system prompt hardening and <code>&lt;user_input&gt;</code> tagging).
+            </p>
+            <div class="post-links">
+              <a href="https://drive.google.com/file/d/1AJ-3V6_g2E5bjpRTu9fgh6xdWwG6sq5m/view?usp=sharing" class="post-link" target="_blank" rel="noopener noreferrer">Demo ↗</a>
+              <span class="post-link-note">Private repo</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. Text Prediction -->
+        <article class="post reveal">
+          <div class="post-meta">
+            <span class="post-year">2025</span>
+            <div class="post-tags">
+              <span class="tag">NLP</span>
+              <span class="tag">R / Shiny</span>
+            </div>
+          </div>
+          <div class="post-body">
+            <h2 class="post-title"><a href="project-text-prediction.html">Text Prediction</a></h2>
+            <p class="post-excerpt">
+              NLP model that predicts the next word given 1, 2, or 3 input words using uni-, bi-, tri-,
+              and 4-gram statistics from the HC Corpora dataset. Processed and sampled 100,000 lines from
+              blogs, news, and Twitter text. Implemented a hierarchical backoff algorithm with Kneser-Ney
+              smoothing. Deployed as a Shiny web app.
+            </p>
+            <div class="post-links">
+              <a href="https://github.com/ovunceker/Text-Prediction/tree/main" class="post-link" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              <a href="https://ovunceker.shinyapps.io/Text_Prediction/" class="post-link" target="_blank" rel="noopener noreferrer">Live App ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5. Turkey Election Dashboard -->
+        <article class="post reveal">
+          <div class="post-meta">
+            <span class="post-year">2025</span>
+            <div class="post-tags">
+              <span class="tag">Data Viz</span>
+              <span class="tag">R / Shiny</span>
+            </div>
+          </div>
+          <div class="post-body">
+            <h2 class="post-title"><a href="project-election.html">Turkey 2024 Election Dashboard</a></h2>
+            <p class="post-excerpt">
+              Interactive Shiny app visualizing Turkey's 2024 local election results at both province
+              and candidate level. Integrated data from Sözcü and Hürriyet with manual cleaning and
+              reconciliation. Created a dynamic Plotly choropleth map of Turkey with hover details
+              and click-through to per-province results.
+            </p>
+            <div class="post-links">
+              <a href="https://github.com/ovunceker/2024-Election-Results-App/tree/main" class="post-link" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              <a href="https://ovunceker.shinyapps.io/Election-Results/" class="post-link" target="_blank" rel="noopener noreferrer">Live App ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6. CNN Card Recognition -->
+        <article class="post reveal">
+          <div class="post-meta">
+            <span class="post-year">2025</span>
+            <div class="post-tags">
+              <span class="tag">Computer Vision</span>
+              <span class="tag">TensorFlow</span>
+            </div>
+          </div>
+          <div class="post-body">
+            <h2 class="post-title"><a href="project-card-recognition.html">CNN Card Recognition</a></h2>
+            <p class="post-excerpt">
+              CNN-based image classifier (TensorFlow/Keras) that identifies all 52 playing cards from
+              photos. Data augmentation for rotation, lighting, and perspective robustness. Applied
+              label encoding, data shuffling, train-validation splitting, early stopping, and model
+              checkpointing to keep training efficient and generalizable.
+            </p>
+            <div class="post-links">
+              <a href="https://github.com/ovunceker/Card-Recognition" class="post-link" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>Ovunc Ozgun Eker &middot; 2026 &middot; Built with HTML &amp; CSS</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

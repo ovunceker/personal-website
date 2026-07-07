@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Text Prediction — Ovunc Ozgun Eker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    MathJax = {
+      tex: { inlineMath: [['$','$']], displayMath: [['\\[','\\]']] },
+      options: { skipHtmlTags: ['script','noscript','style','textarea','pre'] }
+    };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">Bio</a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="projects.html" class="active">Projects</a></li>
+        <li><a href="index.html#experience">Experience</a></li>
+        <li><a href="index.html#education">Education</a></li>
+        <li><a href="index.html#skills">Skills</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+      <div class="nav-right">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="nav-menu-btn" id="menuBtn" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ARTICLE HERO -->
+  <header class="article-hero">
+    <div class="container">
+      <a href="projects.html" class="back-link">← Projects</a>
+      <div class="article-tags">
+        <span class="tag">NLP</span>
+        <span class="tag">R</span>
+        <span class="tag">Shiny</span>
+        <span class="tag">2025</span>
+      </div>
+      <h1 class="article-title">Text Prediction</h1>
+      <p class="article-byline">Övünç Özgün Eker</p>
+      <div class="article-stats">
+        <div class="stat-item">
+          <span class="stat-num">100K</span>
+          <span class="stat-label">training lines</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num">4-gram</span>
+          <span class="stat-label">max order</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num">KN</span>
+          <span class="stat-label">smoothing</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num">δ = 0.75</span>
+          <span class="stat-label">discount</span>
+        </div>
+      </div>
+      <div class="article-hero-links">
+        <a href="https://ovunceker.shinyapps.io/Text_Prediction/" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Live App ↗</a>
+        <a href="https://github.com/ovunceker/Text-Prediction/tree/main" class="btn btn-outline" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ARTICLE BODY -->
+  <div class="article-layout">
+    <div class="container">
+      <div class="article-grid">
+
+        <!-- TOC -->
+        <aside class="article-toc" id="toc">
+          <p class="toc-heading">Contents</p>
+          <nav>
+            <ol class="toc-list">
+              <li><a href="#overview">Overview</a></li>
+              <li><a href="#data">Training Data</a></li>
+              <li><a href="#ngrams">N-gram Model</a></li>
+              <li><a href="#kneser-ney">Kneser-Ney Smoothing</a>
+                <ol>
+                  <li><a href="#why-kn">Why Not Simple Counts?</a></li>
+                  <li><a href="#kn-math">The Math</a></li>
+                  <li><a href="#implementation">Implementation</a></li>
+                </ol>
+              </li>
+              <li><a href="#backoff">Hierarchical Backoff</a></li>
+              <li><a href="#app">Shiny App</a></li>
+            </ol>
+          </nav>
+        </aside>
+
+        <!-- ARTICLE CONTENT -->
+        <article class="article-content">
+
+          <section id="overview">
+            <h2>Overview</h2>
+            <p>
+              This project builds an NLP next-word predictor that takes 1, 2, or 3 words as input
+              and returns the top-<em>k</em> most likely words to follow. Given the phrase "I want
+              to", for example, the model searches 4-grams whose first three words are "I want to"
+              and ranks candidates by their Kneser-Ney probability. If no 4-gram matches, it backs
+              off to bigrams, then unigrams.
+            </p>
+            <p>
+              The model is trained on 100,000 randomly sampled lines from the HC Corpora (blogs,
+              news, and Twitter text in US English), serialized to an <code>.rds</code> file, and
+              served from a Shiny web app.
+            </p>
+          </section>
+
+          <section id="data">
+            <h2>Training Data</h2>
+            <p>
+              The HC Corpora provides three large English text files: blog posts, news articles, and tweets. Each
+              file contains millions of lines. A random sample of 100,000 lines across all three
+              sources was taken to keep training memory-efficient while still covering diverse
+              vocabulary and register.
+            </p>
+            <p>
+              Tokenization is handled by the <code>quanteda</code> R package with punctuation,
+              numbers, symbols, and URLs removed, and all tokens lowercased. This normalized token
+              stream is used to build unigram, bigram, trigram, and 4-gram frequency tables.
+            </p>
+          </section>
+
+          <section id="ngrams">
+            <h2>N-gram Model</h2>
+            <p>
+              The core data structure is a named list of four data frames — <code>ngram_1</code>
+              through <code>ngram_4</code> — each holding a frequency table for the corresponding
+              n-gram order. For orders 2–4, each row stores three columns:
+            </p>
+            <ul class="article-list">
+              <li><code>context</code> — the preceding $n-1$ words joined by underscores</li>
+              <li><code>prediction</code> — the word being predicted</li>
+              <li><code>frequency</code> — raw co-occurrence count in the training corpus</li>
+            </ul>
+            <p>
+              Two additional columns are precomputed at training time to make inference fast
+              without re-scanning the whole table on every query:
+            </p>
+            <ul class="article-list">
+              <li><code>context_total</code> — sum of all frequencies sharing the same context</li>
+              <li><code>num_following_words</code> — number of distinct words that follow a given context (used in the $\lambda$ normalizer)</li>
+            </ul>
+          </section>
+
+          <section id="kneser-ney">
+            <h2>Kneser-Ney Smoothing</h2>
+
+            <h3 id="why-kn">Why Not Simple Counts?</h3>
+            <p>
+              A naive n-gram model assigns probability proportional to raw frequency. This has a
+              well-known flaw: a word like <em>Francisco</em> may appear many times in the corpus,
+              but almost exclusively after <em>San</em>. A word like <em>eat</em> may appear equally
+              often but in far more varied contexts. Simple frequency treats them as equally likely
+              to continue a novel phrase — which is wrong.
+            </p>
+            <p>
+              Kneser-Ney smoothing fixes this by replacing raw frequency at the unigram level with
+              a <em>continuation count</em>: the number of distinct words that <em>precede</em>
+              the target word in bigrams. A word that appears in many different contexts (like
+              <em>eat</em>) gets a high continuation probability; a word that is nearly always
+              preceded by the same word (like <em>Francisco</em>) gets a low one.
+            </p>
+
+            <h3 id="kn-math">The Math</h3>
+            <p>For bigrams, the Kneser-Ney probability is:</p>
+            \[
+              P_{\text{KN}}(w_i \mid w_{i-1}) =
+              \frac{\max\bigl(c(w_{i-1}, w_i) - \delta,\, 0\bigr)}
+                   {\sum_{w'} c(w_{i-1}, w')}
+              + \lambda_{w_{i-1}} \, P_{\text{KN}}(w_i)
+            \]
+            <p>where:</p>
+            <ul class="article-list">
+              <li>$c(w, w')$ is the number of times word $w$ is followed by word $w'$</li>
+              <li>$\delta = 0.75$ is the fixed discount subtracted from every count</li>
+              <li>$\lambda_{w_{i-1}} = \frac{\delta}{\sum_{w'} c(w_{i-1}, w')} \cdot N_{1+}(w_{i-1} \cdot)$ is the normalizing constant ensuring probabilities sum to 1</li>
+            </ul>
+            <p>The unigram continuation probability is:</p>
+            \[
+              P_{\text{KN}}(w_i) =
+              \frac{\bigl|\{ w' : c(w', w_i) > 0 \}\bigr|}
+                   {\bigl|\{ (w', w'') : c(w', w'') > 0 \}\bigr|}
+            \]
+            <p>
+              That is: the fraction of all observed bigram types in which $w_i$ appears as the
+              second word — exactly the continuation count concept described above.
+            </p>
+
+            <h3 id="implementation">Implementation</h3>
+            <p>
+              The recursive <code>calculate_kneser_ney_prob</code> function in <code>server.R</code>
+              evaluates this formula for any n-gram order. It:
+            </p>
+            <ol class="article-list">
+              <li>Looks up the matching row in <code>ngram_k</code> for the current context and candidate word</li>
+              <li>Computes the discounted probability from <code>frequency</code> and <code>context_total</code></li>
+              <li>Computes $\lambda$ from <code>num_following_words</code> and <code>context_total</code></li>
+              <li>Recurses to order $k-1$ with the context shifted left by one word</li>
+              <li>Base case: order 1 returns <code>continuation_count / total_continuation_types</code></li>
+            </ol>
+            <p>
+              To avoid scoring every word in the vocabulary, <code>predict_kneser_ney_fast</code>
+              first retrieves the top-20 candidates by raw frequency for the current context, then
+              scores only those candidates with the full KN formula before returning the top-5.
+            </p>
+          </section>
+
+          <section id="backoff">
+            <h2>Hierarchical Backoff</h2>
+            <p>
+              Given input text $A\ B\ C$, the predictor:
+            </p>
+            <ol class="article-list">
+              <li>Tries 4-grams with context <em>A B C</em></li>
+              <li>If no match, drops $A$ and tries trigrams with context <em>B C</em></li>
+              <li>If no match, drops $B$ and tries bigrams with context <em>C</em></li>
+              <li>If still no match, falls back to KN unigram continuation probabilities</li>
+            </ol>
+            <p>
+              This backoff is implicit in the recursive structure of
+              <code>calculate_kneser_ney_prob</code> — a zero frequency at order $k$ triggers the
+              $\lambda \cdot P_{\text{KN}}$ term, which in turn recurses to order $k-1$.
+              At inference time, <code>predict_kneser_ney_fast</code> also performs an explicit
+              candidate-level backoff: if no candidates exist at the target order, it strips the
+              oldest context word and calls itself again.
+            </p>
+          </section>
+
+          <section id="app">
+            <h2>Shiny App</h2>
+            <p>
+              The app loads the pre-trained <code>kneser_ney_model.rds</code> once at startup as
+              a reactive object. The UI exposes:
+            </p>
+            <ul class="article-list">
+              <li>A text area for the input phrase</li>
+              <li>A slider for <em>k</em> (number of predictions, default 5)</li>
+              <li>A slider for <code>max_candidates</code> (pre-filter size before KN scoring)</li>
+              <li>Three quick-example buttons: "I want to", "How are you", "Thank you for"</li>
+            </ul>
+            <p>
+              Output shows the ranked predictions with KN probabilities as percentages, the total
+              prediction time in seconds, a model statistics table (n-gram counts per order), and a
+              rolling history of the last 5 queries with their latencies.
+            </p>
+          </section>
+
+        </article>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>Ovunc Ozgun Eker &middot; 2026 &middot; Built with HTML &amp; CSS</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    const tocLinks = document.querySelectorAll('.toc-list a');
+    const articleSections = document.querySelectorAll('.article-content section[id], .article-content h3[id]');
+    const tocObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          tocLinks.forEach(l => l.classList.remove('toc-active'));
+          const active = document.querySelector(`.toc-list a[href="#${entry.target.id}"]`);
+          if (active) active.classList.add('toc-active');
+        }
+      });
+    }, { rootMargin: '-60px 0px -70% 0px' });
+    articleSections.forEach(s => tocObserver.observe(s));
+  </script>
+</body>
+</html>
