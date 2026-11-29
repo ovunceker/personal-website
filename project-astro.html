@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Short vs. Long Exposures — Ovunc Ozgun Eker</title>
+  <meta name="description" content="Astrostatistics research testing whether stacked short exposures are equivalent to a single long exposure, using PCA and an OU/AR(1) turbulence model." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] },
+      options: { skipHtmlTags: ['script','noscript','style','textarea','pre'] }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">Bio</a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="projects.html" class="active">Projects</a></li>
+        <li><a href="index.html#experience">Experience</a></li>
+        <li><a href="index.html#education">Education</a></li>
+        <li><a href="index.html#skills">Skills</a></li>
+        <li><a href="index.html#certifications">Certifications</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+      <div class="nav-right">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="nav-menu-btn" id="menuBtn" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ARTICLE HERO -->
+  <header class="article-hero">
+    <div class="container">
+      <a href="projects.html" class="back-link">← Projects</a>
+      <div class="article-tags">
+        <span class="tag">Astrostatistics</span>
+        <span class="tag">PCA</span>
+        <span class="tag">Time Series</span>
+        <span class="tag">Statistics</span>
+        <span class="tag accent">Paper in Preparation</span>
+        <span class="tag">2026</span>
+      </div>
+      <h1 class="article-title">Short vs. Long Exposures in Astronomical Imaging: Testing a Core Assumption Below 1 ms</h1>
+      <p class="article-byline">Övünç Özgün Eker &middot; <a href="index.html#experience" style="color:var(--accent);text-decoration:none;">Research Assistant at Johns Hopkins University</a></p>
+      <div class="article-stats">
+        <div class="stat-item">
+          <span class="stat-num">~0.57 ms</span>
+          <span class="stat-label">decorrelation time τ</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num">100</span>
+          <span class="stat-label">principal components</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num">3</span>
+          <span class="stat-label">exposure pairs</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num">600</span>
+          <span class="stat-label">frames per pair</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ARTICLE BODY -->
+  <div class="article-layout">
+    <div class="container">
+      <div class="article-grid">
+
+        <!-- TOC -->
+        <aside class="article-toc" id="toc">
+          <p class="toc-heading">Contents</p>
+          <nav>
+            <ol class="toc-list">
+              <li><a href="#overview">Overview</a></li>
+              <li><a href="#data">Data &amp; Setup</a></li>
+              <li><a href="#method">Method</a></li>
+              <li><a href="#model">Variance Model</a></li>
+              <li><a href="#results">Results</a></li>
+              <li><a href="#argus">Connection to Argus</a></li>
+              <li><a href="#novel">What's Novel</a></li>
+            </ol>
+          </nav>
+        </aside>
+
+        <!-- ARTICLE CONTENT -->
+        <article class="article-content">
+
+          <div class="article-notice">
+            <strong>Work in progress.</strong>&ensp;This page summarizes ongoing research being conducted with my advisors at Johns Hopkins. We are currently writing the paper — results are preliminary and subject to revision.
+          </div>
+
+          <section id="overview">
+            <h2>Overview</h2>
+            <p>
+              A common practice in observational astronomy is to stack many short exposures as a
+              substitute for one long exposure. The two are assumed to be statistically equivalent.
+              This project tests that assumption directly, in the sub-millisecond regime, using
+              real interleaved frames of the star Vega.
+            </p>
+            <p>
+              The short answer: <strong>below about a millisecond, they are not equivalent.</strong>
+              Real long frames vary far more along the dominant image patterns than a stack of short
+              frames of the same total length. The reason is atmospheric turbulence — the atmosphere
+              holds its pattern throughout a single long exposure, so each long frame is a coherent
+              integral of a correlated process. A stack of separate short frames, taken 30 seconds
+              apart, misses that coherence entirely.
+            </p>
+            <p>
+              A simple one-parameter model — an Ornstein–Uhlenbeck (OU) process with decorrelation
+              time $\tau$ — reproduces the observed variance ratios across all three exposure pairs.
+              Fitted to the data, we recover $\tau \approx 0.4$–$0.6$ ms, consistent with the
+              night's poor seeing (~5 arcsec). This $\tau$ has a natural interpretation as a
+              low-cost site indicator and sets a practical rule for when stacking is safe.
+            </p>
+          </section>
+
+          <section id="data">
+            <h2>Data &amp; Setup</h2>
+            <p>
+              Images of Vega were taken with a 103 mm refracting telescope and a CMOS camera under
+              poor urban seeing (~5 arcsec). Three exposure lengths were used: 0.1 ms, 0.5 ms, and
+              1 ms, with 200 frames collected at each length (600 frames total per night). The
+              frames were interleaved to ensure that all three sets sample the same atmospheric
+              conditions.
+            </p>
+            <p>
+              For each pair of exposure lengths — (0.1 ms, 0.5 ms), (0.1 ms, 1 ms), and
+              (0.5 ms, 1 ms) — the short frames are summed in groups of $f$ to create
+              <em>synthetic long exposures</em> of the same total duration as the real long frames.
+              The analysis then compares the variance of the real long frames against the variance
+              of the synthetic ones, along the principal components of the real long set.
+            </p>
+          </section>
+
+          <section id="method">
+            <h2>Method</h2>
+            <ol class="article-list" style="list-style:none;counter-reset:method-counter;">
+              <li style="counter-increment:method-counter;padding-left:1.75rem;position:relative;">
+                <span style="position:absolute;left:0;color:var(--accent);font-weight:700;font-size:0.85rem;">1.</span>
+                <strong>Calibrate and align.</strong> Bias/dark/flat-correct all frames, align them to a common centroid, and crop a 100×100 pixel box centred on the star.
+              </li>
+              <li style="counter-increment:method-counter;padding-left:1.75rem;position:relative;">
+                <span style="position:absolute;left:0;color:var(--accent);font-weight:700;font-size:0.85rem;">2.</span>
+                <strong>Build synthetic long exposures.</strong> Sum $f$ consecutive short frames to match the total exposure time of one real long frame.
+              </li>
+              <li style="counter-increment:method-counter;padding-left:1.75rem;position:relative;">
+                <span style="position:absolute;left:0;color:var(--accent);font-weight:700;font-size:0.85rem;">3.</span>
+                <strong>PCA on real long frames.</strong> Run PCA on the real long set and retain 100 components. These components define the dominant image-variation patterns for that night.
+              </li>
+              <li style="counter-increment:method-counter;padding-left:1.75rem;position:relative;">
+                <span style="position:absolute;left:0;color:var(--accent);font-weight:700;font-size:0.85rem;">4.</span>
+                <strong>Compare variance ratios.</strong> Project real long, short, and synthetic frames onto each PC and compute variance ratios: Real-long / Short and Real-long / Synthetic. If stacking were equivalent, the second ratio would be 1.
+              </li>
+              <li style="counter-increment:method-counter;padding-left:1.75rem;position:relative;">
+                <span style="position:absolute;left:0;color:var(--accent);font-weight:700;font-size:0.85rem;">5.</span>
+                <strong>Fit $\tau$.</strong> Model each PC coefficient as an AR(1) process with decorrelation time $\tau$. Simulate the full pipeline — including PCA refitting — across a grid of $\tau$ values and score each by how well it reproduces the observed ratios.
+              </li>
+              <li style="counter-increment:method-counter;padding-left:1.75rem;position:relative;">
+                <span style="position:absolute;left:0;color:var(--accent);font-weight:700;font-size:0.85rem;">6.</span>
+                <strong>Uncertainty.</strong> Estimate confidence intervals via bootstrap resampling and check sensitivity to the assumed correlation shape.
+              </li>
+              <li style="counter-increment:method-counter;padding-left:1.75rem;position:relative;">
+                <span style="position:absolute;left:0;color:var(--accent);font-weight:700;font-size:0.85rem;">7.</span>
+                <strong>Physical cross-check.</strong> Run a Kolmogorov/von Kármán phase-screen turbulence simulation to validate the model and study detector saturation effects.
+              </li>
+            </ol>
+          </section>
+
+          <section id="model">
+            <h2>Variance Model</h2>
+            <p>
+              Let $a(t)$ be the projection of the instantaneous image onto one PC, with mean 0,
+              variance $\sigma^2$, and exponential covariance:
+              $\mathrm{Cov}(a(t), a(s)) = \sigma^2 e^{-|t-s|/\tau}.$
+              A frame of length $E$ records the integrated signal $A_E = \int_0^E a(t)\,dt$.
+              Evaluating the double integral gives:
+            </p>
+            $$\mathrm{Var}\,A_E \;=\; \sigma^2 E^2\, G\!\left(\tfrac{E}{\tau}\right), \qquad
+              G(x) = \frac{2\,(x - 1 + e^{-x})}{x^2}$$
+            <p>
+              $G$ interpolates between two extremes. When $E \ll \tau$ (frozen atmosphere),
+              $G \to 1$ and variance grows as $E^2$. When $E \gg \tau$ (fast atmosphere),
+              $G \approx 2\tau/E$ and variance grows only as $E$.
+            </p>
+            <p>
+              Calling $s^2 = \sigma^2 E_s^2 G(E_s/\tau)$ the variance of one short frame, and
+              noting $E_l = f E_s$, the two regimes predict:
+            </p>
+
+            <div class="article-table-wrap">
+              <table class="article-table">
+                <thead>
+                  <tr>
+                    <th>Regime</th>
+                    <th>Real long</th>
+                    <th>Synthetic long</th>
+                    <th>Ratio</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>$E \ll \tau$ — frozen atmosphere</td>
+                    <td>$f^2 s^2$</td>
+                    <td>$f\, s^2$</td>
+                    <td>$f$</td>
+                  </tr>
+                  <tr>
+                    <td>$E \gg \tau$ — fast atmosphere</td>
+                    <td>$f\, s^2$</td>
+                    <td>$f\, s^2$</td>
+                    <td>$1$</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p>
+              When read noise is included, the full expressions are:
+            </p>
+            $$\mathrm{Var}_\text{real} = \sigma^2 E_l^2\,G(E_l/\tau) + \beta E_l + \sigma_r^2$$
+            $$\mathrm{Var}_\text{syn} = f\!\left(\sigma^2 E_s^2\,G(E_s/\tau) + \beta E_s + \sigma_r^2\right)$$
+            <p>
+              where $\beta$ is the photon flux and $\sigma_r^2$ is the read-noise variance (paid once
+              per readout). For a bright star like Vega the atmospheric term dominates at sub-ms
+              exposures, so the Real/Synthetic ratio is well above 1 — which is exactly what we
+              observe. In typical long-exposure astronomy the roles reverse: the atmospheric term
+              saturates while read noise accumulates $f$ times in the synthetic stack, pushing the
+              ratio below 1.
+            </p>
+            <p>
+              $\tau$ is related to the standard coherence time $\tau_0 \approx 0.314\, r_0 / \bar{V}$,
+              where $r_0$ is the Fried parameter and $\bar{V}$ is the turbulence-weighted wind speed.
+              Seeing of 5 arcsec implies $r_0 \approx 2$–$2.5$ cm at 500 nm, giving
+              $\tau_0 \approx 0.35$–$0.7$ ms for typical wind — squarely consistent with our measurement.
+            </p>
+          </section>
+
+          <section id="results">
+            <h2>Results</h2>
+            <p>
+              The three figures below show the analysis for each exposure pair. For the strongest
+              principal components, the observed Real-long / Synthetic ratios are roughly 110
+              (100 µs → 1 ms), 40 (100 µs → 500 µs), and 4 (500 µs → 1 ms) — far above the
+              values expected for independent frames ($f$ = 10, 5, 2). The single-parameter OU model
+              at $\tau \approx 0.4$–$0.6$ ms reproduces all three pairs simultaneously.
+            </p>
+            <p>
+              Bootstrap-estimated 68% intervals for $\tau$: the 100 µs → 1 ms pair gives
+              $0.57^{+0.22}_{-0.08}$ ms, the 500 µs → 1 ms pair gives $0.79^{+0.29}_{-0.12}$ ms,
+              and the 100 µs → 500 µs pair provides only a lower bound ($\tau \gtrsim 0.4$ ms),
+              consistent with the other two. An open issue under review with my advisors is detector
+              saturation in some frames at longer exposure times.
+            </p>
+
+            <figure class="article-figure">
+              <img src="100us_1ms.png" alt="Variance ratio analysis: 100 µs vs 1 ms exposure pair" />
+              <figcaption>
+                <strong>100 µs → 1 ms (f = 10).</strong> Real long frames compared with synthetic
+                longs built from 10 stacked 100 µs frames. The leading PCs show a Real/Synthetic
+                variance ratio of ~110, well above the independent-frame expectation of 10.
+              </figcaption>
+            </figure>
+
+            <figure class="article-figure">
+              <img src="100us_500us.png" alt="Variance ratio analysis: 100 µs vs 500 µs exposure pair" />
+              <figcaption>
+                <strong>100 µs → 500 µs (f = 5).</strong> Real long frames compared with synthetic
+                longs built from 5 stacked 100 µs frames. Ratio ~40 vs expected 5 for independent
+                frames.
+              </figcaption>
+            </figure>
+
+            <figure class="article-figure">
+              <img src="500us_1ms.png" alt="Variance ratio analysis: 500 µs vs 1 ms exposure pair" />
+              <figcaption>
+                <strong>500 µs → 1 ms (f = 2).</strong> Real long frames compared with synthetic
+                longs built from 2 stacked 500 µs frames. Ratio ~4 — closest to the frozen-atmosphere
+                limit of $f$ = 4, since both exposures are near τ.
+              </figcaption>
+            </figure>
+
+            <p>
+              A practical rule follows from the model: stacking is safe — in the sense that the
+              synthetic long behaves statistically like a real long — once individual frame length
+              exceeds roughly $10\tau$. At our measured $\tau \approx 0.57$ ms, that threshold is
+              about 5–6 ms, well below the exposure lengths used in most professional imaging.
+            </p>
+          </section>
+
+          <section id="argus">
+            <h2>Connection to Argus</h2>
+            <p>
+              The <a href="https://arxiv.org/abs/2208.03490" target="_blank" rel="noopener noreferrer">Argus Array</a>
+              is a proposed telescope consisting of hundreds of small co-mounted telescopes that
+              co-add their feeds in real time. Two implications of this work are relevant:
+            </p>
+            <ul class="article-list">
+              <li>
+                <strong>When co-adding is safe.</strong> Our model predicts that a synthetic long
+                exposure behaves like a real long once each frame is much longer than $\tau$.
+                Argus's shortest frame is 1 second — roughly 1,000–2,000 times our measured $\tau$
+                at a poor urban site. The rule is therefore comfortably satisfied for Argus at any
+                reasonable site, though we have not tested exposures in the second range directly.
+              </li>
+              <li>
+                <strong>Low-cost site testing.</strong> Measuring $\tau$ requires only a small
+                telescope, a fast CMOS camera, and a bright star — no dedicated turbulence monitor.
+                An Argus-class telescope could measure $\tau$ at candidate sites before deployment.
+                Our urban measurement serves as a poor-site floor: good sites should give a
+                longer $\tau$.
+              </li>
+            </ul>
+          </section>
+
+          <section id="novel">
+            <h2>What's Novel</h2>
+            <ul class="article-list">
+              <li>
+                <strong>Direct interleaved test.</strong> We compare real and synthetic long
+                exposures taken under identical conditions rather than relying on theoretical
+                predictions alone.
+              </li>
+              <li>
+                <strong>Sub-millisecond regime.</strong> Prior work on coherence time typically
+                uses exposures of 8–25 ms. We work at 0.1–1 ms, directly probing the
+                frozen-atmosphere side of the transition.
+              </li>
+              <li>
+                <strong>PCA variance-ratio diagnostic.</strong> Projecting onto principal
+                components isolates the structured image variation from pixel noise, giving a
+                clean signal for fitting $\tau$.
+              </li>
+              <li>
+                <strong>Simulation with PCA refit.</strong> The model simulation replicates the
+                full analysis pipeline — including the PCA refitting bias — rather than comparing
+                against an idealized analytic prediction.
+              </li>
+              <li>
+                <strong>$\tau$ from a ladder of exposure pairs.</strong> Using three exposure
+                lengths gives multiple independent estimates of $\tau$ and allows consistency
+                checks between pairs.
+              </li>
+            </ul>
+            <blockquote class="article-quote">
+              We propose $\tau$ as a candidate site indicator measurable with a small consumer
+              telescope. We do not yet claim a validated site-selection parameter — that
+              requires testing at multiple sites and weather conditions, which is part of the
+              ongoing work.
+            </blockquote>
+          </section>
+
+        </article>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>Ovunc Ozgun Eker &middot; 2026 &middot; Built with HTML &amp; CSS</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    const tocLinks = document.querySelectorAll('.toc-list a');
+    const articleSections = document.querySelectorAll('.article-content section[id]');
+    const tocObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          tocLinks.forEach(l => l.classList.remove('toc-active'));
+          const active = document.querySelector(`.toc-list a[href="#${entry.target.id}"]`);
+          if (active) active.classList.add('toc-active');
+        }
+      });
+    }, { rootMargin: '-60px 0px -70% 0px' });
+    articleSections.forEach(s => tocObserver.observe(s));
+  </script>
+</body>
+</html>

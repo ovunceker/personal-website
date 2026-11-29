@@ -740,6 +740,41 @@ strong { font-weight: 600; }
   top: 0.15rem;
 }
 
+/* article notice banner */
+.article-notice {
+  padding: 0.9rem 1.25rem;
+  background: var(--accent-bg);
+  border: 1px solid rgba(201, 107, 72, 0.22);
+  border-radius: 10px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+  margin-bottom: 2rem;
+}
+[data-theme="dark"] .article-notice {
+  border-color: rgba(212, 120, 90, 0.25);
+}
+
+/* figures inside article */
+.article-figure {
+  margin: 1.75rem 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.article-figure img {
+  width: 100%;
+  display: block;
+}
+.article-figure figcaption {
+  font-size: 0.82rem;
+  color: var(--text-dim);
+  padding: 0.65rem 1rem;
+  background: var(--bg-card);
+  border-top: 1px solid var(--border);
+  line-height: 1.55;
+}
+
 .timeline-link {
   display: inline-block;
   margin-top: 0.75rem;
