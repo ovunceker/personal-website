@@ -50,7 +50,86 @@
     <div class="container">
       <div class="post-list">
 
-        <!-- 1. Astro: Short vs Long Exposures -->
+        <!-- 1. ECG Age Prediction -->
+        <article class="post reveal">
+          <div class="post-meta">
+            <span class="post-year">2026</span>
+            <div class="post-tags">
+              <span class="tag">Deep Learning</span>
+              <span class="tag">Self-supervised</span>
+              <span class="tag">Healthcare</span>
+            </div>
+          </div>
+          <div class="post-body">
+            <h2 class="post-title"><a href="project-ecg.html">Age Prediction from ECG &amp; BP via Unsupervised Learning</a></h2>
+            <p class="post-excerpt">
+              Learning compact latent representations of cardiac signals — ECG and
+              non-invasive blood pressure — in a fully unsupervised way, then probing those
+              representations for age. The architecture pairs an MLP encoder with a SIREN
+              decoder that treats each heartbeat as a continuous function over time.
+            </p>
+            <p class="post-excerpt">
+              Subject-level splits across ~1,120 subjects and ~1.1M beats prevent identity
+              shortcuts. After unsupervised reconstruction training, a linear age probe
+              on the frozen 128-dim latents measures how much physiologically meaningful
+              structure was captured.
+            </p>
+            <div class="post-stats">
+              <div class="stat-item">
+                <span class="stat-num">~1.1M</span>
+                <span class="stat-label">cardiac beats</span>
+              </div>
+              <div class="stat-divider"></div>
+              <div class="stat-item">
+                <span class="stat-num">1,120</span>
+                <span class="stat-label">subjects</span>
+              </div>
+              <div class="stat-divider"></div>
+              <div class="stat-item">
+                <span class="stat-num">128</span>
+                <span class="stat-label">latent dims</span>
+              </div>
+            </div>
+            <div class="post-links">
+              <a href="project-ecg.html" class="post-link">Read more →</a>
+              <a href="https://github.com/ECGDM/ecg" class="post-link" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. Digital Professor -->
+        <article class="post reveal">
+          <div class="post-meta">
+            <span class="post-year">2026</span>
+            <div class="post-tags">
+              <span class="tag">LLMs</span>
+              <span class="tag">RAG</span>
+              <span class="tag">Education</span>
+            </div>
+          </div>
+          <div class="post-body">
+            <h2 class="post-title"><a href="project-digital-professor.html">Digital Professor</a></h2>
+            <p class="post-excerpt">
+              A course-grounded AI tutoring system (Entagile, Fall 2026) built with
+              Jonathan Ma, Sean Song, and Yining Li. Every explanation is retrieved from
+              and cited against the actual instructor-uploaded course materials — the
+              model cannot invent course facts. The tutoring engine enforces one hard rule:
+              the final answer is never given before the student solves the problem.
+            </p>
+            <p class="post-excerpt">
+              I own the Course Context module: parsing the syllabus via LLM into a
+              structured <code>CourseContext</code> + <code>QuestionSchema</code> that
+              every other component reads. The pipeline runs module-level generation in
+              parallel (~35s for a full Calculus I course).
+            </p>
+            <div class="post-links">
+              <a href="project-digital-professor.html" class="post-link">Read more →</a>
+              <a href="https://github.com/digital-professor-lab/digital-professor" class="post-link" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. Astro: Short vs Long Exposures -->
         <article class="post reveal">
           <div class="post-meta">
             <span class="post-year">2026</span>

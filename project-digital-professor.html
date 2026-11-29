@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Professor — Ovunc Ozgun Eker</title>
+  <meta name="description" content="A course-grounded AI tutoring system that grounds every explanation in instructor-provided materials and never gives away the final answer." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">Bio</a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="projects.html" class="active">Projects</a></li>
+        <li><a href="index.html#experience">Experience</a></li>
+        <li><a href="index.html#education">Education</a></li>
+        <li><a href="index.html#skills">Skills</a></li>
+        <li><a href="index.html#certifications">Certifications</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+      <div class="nav-right">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="nav-menu-btn" id="menuBtn" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ARTICLE HERO -->
+  <header class="article-hero">
+    <div class="container">
+      <a href="projects.html" class="back-link">← Projects</a>
+      <div class="article-tags">
+        <span class="tag">LLMs</span>
+        <span class="tag">RAG</span>
+        <span class="tag">Education</span>
+        <span class="tag">Multi-component</span>
+        <span class="tag">2026</span>
+      </div>
+      <h1 class="article-title">Digital Professor: A Course-Grounded AI Tutoring System</h1>
+      <p class="article-byline">Övünç Özgün Eker &middot; Entagile &middot; with Jonathan Ma, Sean Song, Yining Li</p>
+      <div class="article-stats">
+        <div class="stat-item">
+          <span class="stat-num">5</span>
+          <span class="stat-label">pipeline components</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num">21</span>
+          <span class="stat-label">tutoring action types</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num">RAG</span>
+          <span class="stat-label">grounded retrieval</span>
+        </div>
+      </div>
+      <div class="article-hero-links">
+        <a href="https://github.com/digital-professor-lab/digital-professor" class="btn btn-primary" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ARTICLE BODY -->
+  <div class="article-layout">
+    <div class="container">
+      <div class="article-grid">
+
+        <!-- TOC -->
+        <aside class="article-toc" id="toc">
+          <p class="toc-heading">Contents</p>
+          <nav>
+            <ol class="toc-list">
+              <li><a href="#overview">Overview</a></li>
+              <li><a href="#architecture">Architecture</a></li>
+              <li><a href="#my-role">My Role: Course Context</a></li>
+              <li><a href="#tutoring-loop">The Tutoring Loop</a></li>
+              <li><a href="#principles">Design Principles</a></li>
+            </ol>
+          </nav>
+        </aside>
+
+        <!-- ARTICLE CONTENT -->
+        <article class="article-content">
+
+          <section id="overview">
+            <h2>Overview</h2>
+            <p>
+              General-purpose LLM tutors have a core problem: they hallucinate. For education,
+              a confident wrong explanation is worse than no explanation at all. Digital
+              Professor is a course-aware tutoring system built to fix this. Every explanation,
+              hint, and worked example is grounded in the actual course materials the instructor
+              uploaded — not in the model's training data.
+            </p>
+            <p>
+              The system is designed to be course-agnostic. Calculus I is the current
+              reference implementation, but no component assumes the course is mathematics.
+              A professor uploads their syllabus, lecture notes, and textbook; the system
+              ingests and indexes them; students then work through problems with a tutor that
+              can cite exactly which page and line any claim comes from.
+            </p>
+            <p>
+              One rule the tutoring engine enforces unconditionally: <strong>the final answer
+              is never given before the student solves the problem</strong>, no matter how
+              directly they ask.
+            </p>
+          </section>
+
+          <section id="architecture">
+            <h2>Architecture</h2>
+            <p>
+              The system is split into five components with explicit, versioned contracts
+              between them. Each component owns its own data types and decisions; nothing
+              bleeds across boundaries.
+            </p>
+
+            <div class="article-table-wrap">
+              <table class="article-table">
+                <thead>
+                  <tr>
+                    <th>Component</th>
+                    <th>Owns</th>
+                    <th>Does not own</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Course Context &amp; Ingestion</strong> <em>(Ovunc)</em></td>
+                    <td>Parsing the syllabus into a structured <code>CourseContext</code> and <code>QuestionSchema</code></td>
+                    <td>Student diagnosis or tutoring-action selection</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Course Knowledge Retrieval</strong> <em>(Sean)</em></td>
+                    <td>Indexing, search, ranking, source-location resolution</td>
+                    <td>Deciding what the student knows or which intervention to use</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Interaction &amp; Recognition</strong> <em>(Jonathan)</em></td>
+                    <td>Input capture, modality routing, Student Evidence construction</td>
+                    <td>Diagnosing knowledge gaps or choosing pedagogy</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Tutoring Engine</strong> <em>(Sean)</em></td>
+                    <td>Evidence interpretation, learner-state update, action selection</td>
+                    <td>Input recognition or user-interface presentation</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Delivery Layer</strong> <em>(Yining)</em></td>
+                    <td>Rendering and presenting the approved tutoring action</td>
+                    <td>Changing the pedagogical action</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p>
+              The end-to-end flow: a student submits work → Interaction captures it as
+              <code>StudentEvidence</code> → the Tutoring Engine fetches grounding passages
+              from Retrieval and updates <code>LearnerState</code> → it selects one of
+              21 possible tutoring actions → Delivery renders the response → the
+              <code>DeliveryResult</code> feeds back into the next turn.
+            </p>
+          </section>
+
+          <section id="my-role">
+            <h2>My Role: Course Context</h2>
+            <p>
+              I own the Course Context module — the foundation every other component reads
+              from. Before any student can interact with the system, an instructor uploads
+              a syllabus (and optionally lecture notes and textbook material). My module
+              converts that into a structured <code>CourseContext</code> JSON that describes
+              the course as a three-level hierarchy:
+            </p>
+            <ul class="article-list">
+              <li><strong>Course</strong> — title, level, assumed student background</li>
+              <li><strong>Modules</strong> — the teaching units in order, each with a one-sentence goal</li>
+              <li><strong>Concepts</strong> — the atomic ideas within each module, with prerequisite links</li>
+            </ul>
+            <p>
+              The pipeline runs in parallel: one LLM call generates the outline
+              (Course + Modules), then one call per module generates its Concepts concurrently
+              via <code>ThreadPoolExecutor</code>. A final cross-module pass resolves
+              prerequisite links that span modules. The full pipeline runs in roughly 35 seconds
+              for a typical Calculus I syllabus.
+            </p>
+            <p>
+              Every field the LLM generates is tagged with a <code>provenance</code>
+              label — <code>source_backed</code> (derivable from the document) or
+              <code>ai_inferred</code> (the model's judgment call). High-confidence
+              inferences are accepted silently; lower-confidence ones are added to a human
+              review worklist before the course goes live.
+            </p>
+            <p>
+              I also own the <code>QuestionSchema</code> — the structured representation
+              of a specific problem a student is working on. It captures the question text,
+              expected response modes (typed expression, free text, multiple choice), the
+              reference answer, and a rubric. The Tutoring Engine reads this to know what
+              a correct solution looks like without ever showing it to the student.
+            </p>
+          </section>
+
+          <section id="tutoring-loop">
+            <h2>The Tutoring Loop</h2>
+            <p>
+              The tutoring engine is a fixed workflow, not an autonomous agent. Control
+              flow is in code; models fill in the content. At each turn the engine:
+            </p>
+            <ul class="article-list">
+              <li>Interprets the student's latest evidence and updates <code>LearnerState</code></li>
+              <li>Checks correctness with a sandboxed math tool first — the tool overrules
+                the model when it can decide</li>
+              <li>Selects one action from 21 possible types via a deterministic
+                <code>decide()</code> function (fully testable, no model involved in
+                the selection logic)</li>
+              <li>Writes the student-facing content, then verifies it before it leaves
+                the engine — rewrites once on failure, falls back to a safe template
+                if that also fails</li>
+              <li>Waits for Delivery to confirm what was actually shown before recording
+                the turn — a turn only counts after the student has seen the reply</li>
+            </ul>
+            <p>
+              Faults never change teaching state. If any component errors, tutoring
+              continues from the last clean state wherever a safe next step exists.
+            </p>
+          </section>
+
+          <section id="principles">
+            <h2>Design Principles</h2>
+            <ul class="article-list">
+              <li>
+                <strong>Preserve student intent.</strong> Recognition may normalize formatting
+                but must not silently repair a student's mathematical mistake — the error
+                is evidence.
+              </li>
+              <li>
+                <strong>Separate evidence from interpretation.</strong>
+                <code>StudentEvidence</code> records what the student submitted.
+                <code>LearnerState</code> records what the engine inferred from it.
+                These are distinct objects with distinct owners.
+              </li>
+              <li>
+                <strong>Ground course claims.</strong> Every course-specific explanation
+                must resolve to a versioned passage with page and line numbers. The model
+                cannot invent course facts.
+              </li>
+              <li>
+                <strong>Make decisions traceable.</strong> Any tutoring action can be
+                traced back to the specific <code>StudentEvidence</code>,
+                <code>LearnerState</code>, and grounding passages that produced it.
+              </li>
+              <li>
+                <strong>Verified content is shown as written.</strong> Similar examples,
+                transfer problems, and worked solutions from the course materials do not
+                pass through a model — they are retrieved and rendered verbatim.
+              </li>
+            </ul>
+          </section>
+
+        </article>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>Ovunc Ozgun Eker &middot; 2026 &middot; Built with HTML &amp; CSS</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    const tocLinks = document.querySelectorAll('.toc-list a');
+    const articleSections = document.querySelectorAll('.article-content section[id]');
+    const tocObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          tocLinks.forEach(l => l.classList.remove('toc-active'));
+          const active = document.querySelector(`.toc-list a[href="#${entry.target.id}"]`);
+          if (active) active.classList.add('toc-active');
+        }
+      });
+    }, { rootMargin: '-60px 0px -70% 0px' });
+    articleSections.forEach(s => tocObserver.observe(s));
+  </script>
+</body>
+</html>
