@@ -66,8 +66,8 @@
         </div>
         <div class="stat-divider"></div>
         <div class="stat-item">
-          <span class="stat-num">2</span>
-          <span class="stat-label">signal channels</span>
+          <span class="stat-num">R²=0.46</span>
+          <span class="stat-label">age probe (test)</span>
         </div>
       </div>
       <div class="article-hero-links">
@@ -217,14 +217,32 @@
               After training, latent codes for all training subjects are exported to
               <code>train_latents.npy</code>. These are the inputs to the downstream age probe.
             </p>
+
+            <figure class="article-figure">
+              <img src="ecg_plot_5.png" alt="Training loss curves over 300 epochs" />
+              <figcaption>
+                <strong>Training curves.</strong> Train loss (total) and validation ECG MSE over
+                300 epochs, shown on linear and log scales. Best val ECG MSE = 0.0290 —
+                a 37% improvement over the previous auto-decoder approach (0.0461).
+              </figcaption>
+            </figure>
+
+            <figure class="article-figure">
+              <img src="ecg_plot_7.png" alt="Mean-beat reconstructions for 6 subjects: ECG and BP" />
+              <figcaption>
+                <strong>Reconstructions.</strong> Mean-beat reconstruction for 6 training subjects.
+                ECG (left, blue) and blood pressure (right, orange) — mean beat vs. SIREN
+                decoder output. Per-subject MSE values are shown above each panel.
+              </figcaption>
+            </figure>
           </section>
 
           <section id="probe">
             <h2>Age Probe</h2>
             <p>
               The age prediction task is treated as a probe: the encoder is frozen after
-              unsupervised training, and a linear regressor (or classifier) is fitted on
-              the 128-dimensional latent codes using the age labels from the training set.
+              unsupervised training, and a Random Forest regressor is fitted on the
+              128-dimensional latent codes using age labels from the training set.
               Validation and test performance then measure how much age signal was passively
               captured during reconstruction training, without any direct age supervision.
             </p>
@@ -236,6 +254,29 @@
               channel, changing the latent dimension, or modifying the SIREN depth all have
               clean, isolated effects on probe performance.
             </p>
+
+            <figure class="article-figure">
+              <img src="ecg_plot_11.png" alt="Latent space PCA colored by age group, sex, and BMI" />
+              <figcaption>
+                <strong>Latent space structure.</strong> PCA projection of training latent codes
+                colored by age group, sex, and BMI. PC1 (25.6%) and PC2 (15.4%) together
+                capture a meaningful fraction of variance. The structure visible along PC1
+                suggests the latent space encodes physiologically relevant variation even
+                without any label supervision.
+              </figcaption>
+            </figure>
+
+            <figure class="article-figure">
+              <img src="ecg_plot_14.png" alt="Random Forest age probe: predicted vs true age group and BMI" />
+              <figcaption>
+                <strong>Random Forest probe results.</strong> Predicted vs. true age group
+                (top) and BMI (bottom) on validation and test sets. Age group: R²&nbsp;=&nbsp;0.46,
+                MAE&nbsp;=&nbsp;1.57 on both val and test — consistent generalization achieved
+                with no direct age supervision during training. BMI is not well-predicted
+                (R²&nbsp;≈&nbsp;0), suggesting the latent space captures age-related cardiac
+                morphology more than body composition.
+              </figcaption>
+            </figure>
           </section>
 
         </article>
