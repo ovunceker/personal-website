@@ -200,6 +200,10 @@
               inferences are accepted silently; lower-confidence ones are added to a human
               review worklist before the course goes live.
             </p>
+            <figure class="article-figure">
+              <img src="../assets/digital-professor/course-context-io.png" alt="Course Context I/O diagram: syllabus in, CourseContext JSON out, feeding retrieval and tutoring engine" />
+              <figcaption>Course Context I/O flow. The syllabus is parsed in one LLM pass with provenance tagging; a validator loops on errors; a review flagger surfaces low-confidence inferences to the instructor. The resulting <code>CourseContext</code> JSON feeds Sean's retrieval layer and the <code>QuestionSchema</code> builder.</figcaption>
+            </figure>
             <p>
               I also own the <code>QuestionSchema</code> — the structured representation
               of a specific problem a student is working on. It captures the question text,
