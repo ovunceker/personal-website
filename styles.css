@@ -740,6 +740,16 @@ strong { font-weight: 600; }
   top: 0.15rem;
 }
 
+.timeline-link {
+  display: inline-block;
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent);
+  transition: color 0.2s;
+}
+.timeline-link:hover { color: var(--accent-hover); }
+
 /* ============================================================
    EDUCATION
    ============================================================ */
