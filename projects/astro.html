@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="../styles.css" />
   <script>
     MathJax = {
       tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] },
@@ -22,14 +22,14 @@
   <!-- NAV -->
   <nav class="nav" id="nav">
     <div class="nav-inner">
-      <a href="index.html" class="nav-logo">Bio</a>
+      <a href="../index.html" class="nav-logo">Bio</a>
       <ul class="nav-links" id="navLinks">
-        <li><a href="projects.html" class="active">Projects</a></li>
-        <li><a href="index.html#experience">Experience</a></li>
-        <li><a href="index.html#education">Education</a></li>
-        <li><a href="index.html#skills">Skills</a></li>
-        <li><a href="index.html#certifications">Certifications</a></li>
-        <li><a href="index.html#contact">Contact</a></li>
+        <li><a href="../projects.html" class="active">Projects</a></li>
+        <li><a href="../index.html#experience">Experience</a></li>
+        <li><a href="../index.html#education">Education</a></li>
+        <li><a href="../index.html#skills">Skills</a></li>
+        <li><a href="../index.html#certifications">Certifications</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
       </ul>
       <div class="nav-right">
         <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
@@ -46,7 +46,7 @@
   <!-- ARTICLE HERO -->
   <header class="article-hero">
     <div class="container">
-      <a href="projects.html" class="back-link">← Projects</a>
+      <a href="../projects.html" class="back-link">← Projects</a>
       <div class="article-tags">
         <span class="tag">Astrostatistics</span>
         <span class="tag">PCA</span>
@@ -56,7 +56,7 @@
         <span class="tag">2026</span>
       </div>
       <h1 class="article-title">Short vs. Long Exposures in Astronomical Imaging: Testing a Core Assumption Below 1 ms</h1>
-      <p class="article-byline">Övünç Özgün Eker &middot; <a href="index.html#experience" style="color:var(--accent);text-decoration:none;">Research Assistant at Johns Hopkins University</a></p>
+      <p class="article-byline">Övünç Özgün Eker &middot; <a href="../index.html#experience" style="color:var(--accent);text-decoration:none;">Research Assistant at Johns Hopkins University</a></p>
       <div class="article-stats">
         <div class="stat-item">
           <span class="stat-num">~0.57 ms</span>
@@ -273,7 +273,7 @@
             </p>
 
             <figure class="article-figure">
-              <img src="100us_1ms.png" alt="Variance ratio analysis: 100 µs vs 1 ms exposure pair" />
+              <img src="../assets/astro/100us_1ms.png" alt="Variance ratio analysis: 100 µs vs 1 ms exposure pair" />
               <figcaption>
                 <strong>100 µs → 1 ms (f = 10).</strong> Real long frames compared with synthetic
                 longs built from 10 stacked 100 µs frames. The leading PCs show a Real/Synthetic
@@ -282,7 +282,7 @@
             </figure>
 
             <figure class="article-figure">
-              <img src="100us_500us.png" alt="Variance ratio analysis: 100 µs vs 500 µs exposure pair" />
+              <img src="../assets/astro/100us_500us.png" alt="Variance ratio analysis: 100 µs vs 500 µs exposure pair" />
               <figcaption>
                 <strong>100 µs → 500 µs (f = 5).</strong> Real long frames compared with synthetic
                 longs built from 5 stacked 100 µs frames. Ratio ~40 vs expected 5 for independent
@@ -291,7 +291,7 @@
             </figure>
 
             <figure class="article-figure">
-              <img src="500us_1ms.png" alt="Variance ratio analysis: 500 µs vs 1 ms exposure pair" />
+              <img src="../assets/astro/500us_1ms.png" alt="Variance ratio analysis: 500 µs vs 1 ms exposure pair" />
               <figcaption>
                 <strong>500 µs → 1 ms (f = 2).</strong> Real long frames compared with synthetic
                 longs built from 2 stacked 500 µs frames. Ratio ~4 — closest to the frozen-atmosphere
@@ -378,7 +378,7 @@
     <p>Ovunc Ozgun Eker &middot; 2026 &middot; Built with HTML &amp; CSS</p>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="../script.js"></script>
   <script>
     const tocLinks = document.querySelectorAll('.toc-list a');
     const articleSections = document.querySelectorAll('.article-content section[id]');

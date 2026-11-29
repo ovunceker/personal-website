@@ -8,21 +8,21 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="../styles.css" />
 </head>
 <body>
 
   <!-- NAV -->
   <nav class="nav" id="nav">
     <div class="nav-inner">
-      <a href="index.html" class="nav-logo">Bio</a>
+      <a href="../index.html" class="nav-logo">Bio</a>
       <ul class="nav-links" id="navLinks">
-        <li><a href="projects.html" class="active">Projects</a></li>
-        <li><a href="index.html#experience">Experience</a></li>
-        <li><a href="index.html#education">Education</a></li>
-        <li><a href="index.html#skills">Skills</a></li>
-        <li><a href="index.html#certifications">Certifications</a></li>
-        <li><a href="index.html#contact">Contact</a></li>
+        <li><a href="../projects.html" class="active">Projects</a></li>
+        <li><a href="../index.html#experience">Experience</a></li>
+        <li><a href="../index.html#education">Education</a></li>
+        <li><a href="../index.html#skills">Skills</a></li>
+        <li><a href="../index.html#certifications">Certifications</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
       </ul>
       <div class="nav-right">
         <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
@@ -39,7 +39,7 @@
   <!-- ARTICLE HERO -->
   <header class="article-hero">
     <div class="container">
-      <a href="projects.html" class="back-link">← Projects</a>
+      <a href="../projects.html" class="back-link">← Projects</a>
       <div class="article-tags">
         <span class="tag">Deep Learning</span>
         <span class="tag">Self-supervised</span>
@@ -219,7 +219,7 @@
             </p>
 
             <figure class="article-figure">
-              <img src="ecg_plot_5.png" alt="Training loss curves over 300 epochs" />
+              <img src="../assets/ecg/ecg_plot_5.png" alt="Training loss curves over 300 epochs" />
               <figcaption>
                 <strong>Training curves.</strong> Train loss (total) and validation ECG MSE over
                 300 epochs, shown on linear and log scales. Best val ECG MSE = 0.0290 —
@@ -228,7 +228,7 @@
             </figure>
 
             <figure class="article-figure">
-              <img src="ecg_plot_7.png" alt="Mean-beat reconstructions for 6 subjects: ECG and BP" />
+              <img src="../assets/ecg/ecg_plot_7.png" alt="Mean-beat reconstructions for 6 subjects: ECG and BP" />
               <figcaption>
                 <strong>Reconstructions.</strong> Mean-beat reconstruction for 6 training subjects.
                 ECG (left, blue) and blood pressure (right, orange) — mean beat vs. SIREN
@@ -256,7 +256,7 @@
             </p>
 
             <figure class="article-figure">
-              <img src="ecg_plot_11.png" alt="Latent space PCA colored by age group, sex, and BMI" />
+              <img src="../assets/ecg/ecg_plot_11.png" alt="Latent space PCA colored by age group, sex, and BMI" />
               <figcaption>
                 <strong>Latent space structure.</strong> PCA projection of training latent codes
                 colored by age group, sex, and BMI. PC1 (25.6%) and PC2 (15.4%) together
@@ -267,7 +267,7 @@
             </figure>
 
             <figure class="article-figure">
-              <img src="ecg_plot_14.png" alt="Random Forest age probe: predicted vs true age group and BMI" />
+              <img src="../assets/ecg/ecg_plot_14.png" alt="Random Forest age probe: predicted vs true age group and BMI" />
               <figcaption>
                 <strong>Random Forest probe results.</strong> Predicted vs. true age group
                 (top) and BMI (bottom) on validation and test sets. Age group: R²&nbsp;=&nbsp;0.46,
@@ -288,7 +288,7 @@
     <p>Ovunc Ozgun Eker &middot; 2026 &middot; Built with HTML &amp; CSS</p>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="../script.js"></script>
   <script>
     const tocLinks = document.querySelectorAll('.toc-list a');
     const articleSections = document.querySelectorAll('.article-content section[id]');
