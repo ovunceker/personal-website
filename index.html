@@ -158,9 +158,9 @@
               <span class="timeline-date">May 2026 &ndash; Present</span>
             </div>
             <ul class="timeline-bullets">
-              <li>Built a Python image processing pipeline to calibrate and align 100+ multiscale astronomical exposures, correcting for read noise, dark current, and pixel-response non-uniformity</li>
-              <li>Building a validation framework comparing synthetically-combined vs. natively-captured long-exposure imagery using PSNR, SSIM, and PCA-based residual analysis</li>
-              <li>Applying majorization-minimization optimization and PCA dimensionality reduction to evaluate tradeoffs between short- and long-exposure imaging strategies</li>
+              <li>Testing whether summing many short exposures is equivalent to a single long exposure, using high-speed images of Vega (0.1, 0.5, 1ms; 200 frames each) from a 103mm telescope and CMOS camera; applied PCA to characterize frame-to-frame variation and variance ratios as the comparison metric</li>
+              <li>Built a statistical model of atmospheric turbulence as an AR(1) process; fitted the decorrelation time τ by simulation with bootstrap uncertainty estimates, recovering τ ≈ 0.57–0.79ms — consistent with the night's measured seeing (~5″)</li>
+              <li>Found that below ~1ms, summed short exposures are not equivalent to long exposures; derived a quantitative equivalence rule (frame length ≳ 10τ for 10% accuracy) with implications for telescope arrays such as Argus and low-cost site characterization; paper in preparation</li>
             </ul>
           </div>
         </div>
